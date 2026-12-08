@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact PickMyFund</title>
+<meta name="description" content="Ask PickMyFund for performance details of Top 20, SPX Top 20, the Algo Desk and Select 5, or book a free portfolio check-up. We reply on WhatsApp.">
+<link rel="canonical" href="https://pickmyfund.com/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1517;--card:#0F1F22;--line:#1F3033;--fg:#FAFAF7;--muted:#B7C2C3;--dim:#94A3A6;--gold:#C9A44C;--gold-soft:#E6C77A;--ink:#0A1517;--wa:#25D366;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:var(--gold);text-decoration:none} a:hover{color:var(--gold-soft)}
+.in{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,21,23,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+header .in{display:flex;align-items:center;gap:24px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--fg)} .logo b{font-size:20px} .logo small{display:block;font-size:11px;color:var(--dim);font-weight:500}
+.back{margin-left:auto;font-weight:600;font-size:15px}
+main{padding:64px 0 96px}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:1fr;gap:36px} main{padding:40px 0 72px} .intro .points,.intro .reach{display:none} .reach.m{display:block}}
+.reach.m{display:none;margin-top:36px}
+.back{white-space:nowrap}
+.eyebrow{font-size:13px;letter-spacing:3px;color:var(--gold);font-weight:600}
+h1{margin:14px 0 16px;font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-1.2px;font-weight:800}
+.lead{margin:0 0 28px;font-size:18px;line-height:1.6;color:var(--muted)}
+.points{list-style:none;margin:28px 0 32px;padding:0;display:flex;flex-direction:column;gap:14px}
+.points li{display:flex;gap:12px;font-size:16px;line-height:1.5;color:#DCDCD6}
+.points li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:50%;background:var(--gold)}
+.reach{border-top:1px solid var(--line);padding-top:22px;font-size:15px;line-height:1.8;color:var(--muted)}
+.reach b{color:var(--fg);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
+@media (max-width:520px){.card{padding:24px;border-radius:22px}}
+.card h2{margin:0 0 6px;font-size:24px;font-weight:700}
+.card .sub{margin:0 0 24px;font-size:15px;color:var(--dim)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media (max-width:520px){.row{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+label{font-size:14px;font-weight:600;color:#DCDCD6} label .opt{font-weight:400;color:var(--dim)}
+input,select,textarea{width:100%;background:#0A1517;border:1px solid #2A3B3E;border-radius:14px;padding:14px 16px;color:var(--fg);font-size:16px;font-family:inherit}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#94A3A6 50%),linear-gradient(135deg,#94A3A6 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 16px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px;font-size:14px;line-height:1.5;color:var(--muted)}
+.consent input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;padding:17px 28px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--ink)} .btn.gold:hover{background:var(--gold-soft)}
+.btn.wa{background:var(--wa);color:#06260F} .btn.wa:hover{filter:brightness(1.06)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.err{display:none;margin:14px 0 0;color:#E0796B;font-size:14px}
+.hp{position:absolute;left:-9999px}
+.done{display:none;text-align:left}
+.done .tick{width:56px;height:56px;border-radius:50%;background:rgba(201,164,76,.16);display:grid;place-items:center;margin-bottom:18px}
+.done h2{font-size:26px}
+.done p{margin:0 0 20px;font-size:16px;line-height:1.6;color:var(--muted)}
+.fine{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;font-size:13px;line-height:1.7;color:var(--dim)}
+.fine p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="logo" href="index.html" aria-label="PickMyFund home">
+<svg width="32" height="32" viewBox="0 0 132 132" aria-hidden="true"><path d="M14 22 C14 12 22 6 31 11 L110 55 C119 60 119 72 110 77 L31 121 C22 126 14 120 14 110 Z" fill="none" stroke="#C9A44C" stroke-width="9" stroke-linejoin="round"></path><rect x="27" y="74" width="12" height="18" rx="2" fill="#C9A44C"></rect><rect x="45" y="61" width="12" height="31" rx="2" fill="#C9A44C"></rect><rect x="63" y="48" width="12" height="44" rx="2" fill="#C9A44C"></rect></svg>
+<span><b>pick<span style="color:var(--gold)">my</span>fund</b><small>AMFI-registered Mutual Fund Distributor</small></span>
+</a>
+<a class="back" href="index.html">← Back to home</a>
+</div></header>
+
+<main><div class="in">
+<div class="grid">
+<section class="intro" aria-labelledby="h">
+<span class="eyebrow">CONTACT US FOR DETAILS</span>
+<h1 id="h">See how our engines have performed</h1>
+<p class="lead" style="margin-bottom:0">We share performance one-on-one, with the context that numbers need. Leave your details and we'll send them to you on WhatsApp.</p>
+<ul class="points">
+<li>Performance details for Top 20 India, SPX Top 20, the Algo Desk and Select 5</li>
+<li>A free, no-obligation check-up of your current portfolio</li>
+<li>A real person replies, usually within one working day</li>
+</ul>
+<div class="reach">
+<b>Prefer to reach us directly?</b><br>
+WhatsApp or call <a href="https://wa.me/917755947128">+91 77559 47128</a><br>
+Email <a href="mailto:comms@pickmyfund.com">comms@pickmyfund.com</a><br>
+Unit No. 1A, First Floor, Sampada Apartment, Shree Krishna Nagar, Senapati Bapat Road, Pune 411016
+</div>
+</section>
+
+<section class="card" aria-labelledby="fh">
+<div id="formwrap">
+<h2 id="fh">Request details</h2>
+<p class="sub">Takes under a minute. Fields marked optional can be left blank.</p>
+<form id="cf" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="contact">
+<p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="f"><label for="interest">I'd like details on</label>
+<select id="interest" name="interest" required>
+<option value="Top 20 India">Top 20 India</option>
+<option value="SPX Top 20">SPX Top 20</option>
+<option value="Algo Desk">Algo Desk</option>
+<option value="Select 5">Select 5 (mutual funds)</option>
+<option value="Free portfolio check-up">Free portfolio check-up</option>
+<option value="Something else">Something else</option>
+</select></div>
+<div class="row">
+<div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+<div class="f"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98xxxxxxxx" pattern="[+0-9 ()-]{10,16}" required></div>
+</div>
+<div class="row">
+<div class="f"><label for="email">Email <span class="opt">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+<div class="f"><label for="city">City <span class="opt">(optional)</span></label><input id="city" name="city" autocomplete="address-level2"></div>
+</div>
+<div class="f"><label for="message">Anything we should know? <span class="opt">(optional)</span></label><textarea id="message" name="message" placeholder="e.g. investing horizon, amount you're considering, questions"></textarea></div>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to be contacted by PickMyFund on WhatsApp, phone or email about my request.</span></label>
+<button class="btn gold" type="submit" id="send">Send my request</button>
+<p class="err" id="err" role="alert">Something went wrong sending your request. Please try again, or message us on <a href="https://wa.me/917755947128">WhatsApp</a>.</p>
+</form>
+</div>
+
+<div class="done" id="done" role="status" aria-live="polite">
+<div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#C9A44C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h2>Thank you, <span id="dn">we've got it</span>.</h2>
+<p>Your request has reached our team. To get the details on WhatsApp straight away, send us your request there too.</p>
+<a class="btn wa" id="wa" href="https://wa.me/917755947128" target="_blank" rel="noopener">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+Send on WhatsApp</a>
+<p style="margin-top:18px;font-size:14px;color:var(--dim)">Or wait for our reply on <span id="dp">your number</span>.</p>
+</div>
+</section>
+</div>
+
+<div class="reach m">
+<b>Prefer to reach us directly?</b><br>
+WhatsApp or call <a href="https://wa.me/917755947128">+91 77559 47128</a><br>
+Email <a href="mailto:comms@pickmyfund.com">comms@pickmyfund.com</a>
+</div>
+<div class="fine">
+<p>Mutual fund distribution is offered through Agreesha Wealth Finserv LLP, AMFI-registered Mutual Fund Distributor, ARN-271476. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+<p>Algo strategies are offered via an exchange-registered algo provider. Past performance does not guarantee future returns. Performance details are shared on request for information only and are not a recommendation.</p>
+<p>We use your details only to answer your request. We do not sell or share them.</p>
+</div>
+</div></main>
+
+<script>
+(function () {
+  const WA = '917755947128';
+  const f = document.getElementById('cf'), sel = document.getElementById('interest');
+  // Pre-select the engine the visitor came from: contact.html?for=top20 | spx | algo | select5 | checkup
+  const map = { top20: 'Top 20 India', spx: 'SPX Top 20', algo: 'Algo Desk', select5: 'Select 5', checkup: 'Free portfolio check-up' };
+  const want = map[new URLSearchParams(location.search).get('for')];
+  if (want) sel.value = want;
+
+  function waText(d) {
+    const lines = ['Hi PickMyFund, I would like details on: ' + d.get('interest') + '.', 'Name: ' + d.get('name')];
+    if (d.get('city')) lines.push('City: ' + d.get('city'));
+    if (d.get('message')) lines.push(d.get('message'));
+    return lines.join('\n');
+  }
+
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const btn = document.getElementById('send'), err = document.getElementById('err');
+    btn.disabled = true; btn.textContent = 'Sending…'; err.style.display = 'none';
+    const d = new FormData(f);
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(d).toString() });
+      if (!r.ok) throw new Error(r.status);
+      const wa = document.getElementById('wa');
+      wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText(d));
+      document.getElementById('dn').textContent = (d.get('name') || '').split(' ')[0] || 'we’ve got it';
+      document.getElementById('dp').textContent = d.get('phone');
+      document.getElementById('formwrap').style.display = 'none';
+      document.getElementById('done').style.display = 'block';
+      document.getElementById('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (x) {
+      err.style.display = 'block'; btn.disabled = false; btn.textContent = 'Send my request';
+    }
+  });
+})();
+</script>
+</body>
+</html>
