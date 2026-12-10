@@ -4,7 +4,7 @@
  "snap_ist": "close",
  "source": "Yahoo Finance via yfinance (may be delayed)",
  "warnings": [
-  "from NSE's daily index file (not on Yahoo): Capital Markets, Commodities, Consumer Durables, Defence, Healthcare, India Digital, India Manufacturing, Media, Nifty Midcap 100, Nifty Smallcap 100, Oil & Gas, Private Banks"
+  "from NSE's daily index file (not on Yahoo): Capital Markets, Commodities, Consumer Durables, Defence, FMCG, Healthcare, India Digital, India Manufacturing, Media, Nifty Midcap 100, Nifty Smallcap 100, Oil & Gas, Private Banks"
  ],
  "indices": [
   {
@@ -197,15 +197,15 @@
   },
   {
    "name": "FMCG",
-   "close": 49675.6,
-   "d1": 0.11,
-   "w1": 0.1,
-   "m1": 6.18,
-   "m3": 8.58,
-   "m6": 3.28,
-   "ytd": -10.46,
-   "y1": -8.92,
-   "offHigh": -10.59,
+   "close": 49261.8,
+   "d1": -0.83,
+   "w1": 0.73,
+   "m1": 5.57,
+   "m3": 8.72,
+   "m6": 1.68,
+   "ytd": -11.2,
+   "y1": -9.65,
+   "offHigh": -11.33,
    "a50": true,
    "a200": true
   },
@@ -466,22 +466,22 @@
   {
    "name": "Gold ($/oz)",
    "unit": "",
-   "close": 3840.7,
-   "d1": 1.15,
-   "w1": 4.38,
-   "m1": -6.65,
-   "ytd": -11.53,
-   "y1": -9.34
+   "close": 3806.6,
+   "d1": 0.25,
+   "w1": 3.45,
+   "m1": -7.48,
+   "ytd": -12.31,
+   "y1": -10.14
   },
   {
    "name": "Silver ($/oz)",
    "unit": "",
-   "close": 46.83,
-   "d1": 4.25,
-   "w1": 5.87,
-   "m1": -10.9,
-   "ytd": -33.22,
-   "y1": -22.16
+   "close": 45.39,
+   "d1": 1.04,
+   "w1": 2.61,
+   "m1": -13.65,
+   "ytd": -35.28,
+   "y1": -24.56
   },
   {
    "name": "USD/INR",
@@ -504,7 +504,7 @@
    "d1": null,
    "m1": null,
    "y1": null,
-   "note": "06.94 GS 2036 · CCIL NDS-OM 6:23 am"
+   "note": "06.94 GS 2036 · CCIL NDS-OM 7:15 am"
   },
   {
    "name": "S&P 500",
@@ -617,7 +617,7 @@
      12.85,
      31.77,
      73.45,
-     -8.79
+     -9.6
     ]
    },
    {
@@ -731,7 +731,7 @@
  "bond_meta": {
   "security": "06.94 GS 2036",
   "maturity": "2036-05-11",
-  "time": "6:23 am",
+  "time": "7:15 am",
   "source": "CCIL NDS-OM"
  },
  "bond_hist": {
@@ -10107,7 +10107,7 @@
     3783.3,
     3784.8,
     3797.1,
-    3840.7
+    3806.6
    ]
   },
   "S&P 500": {
