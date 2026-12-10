@@ -3,6 +3,9 @@
   publish = "site"
   command = "echo 'static site, nothing to build'"
 
+[functions]
+  directory = "netlify/functions"
+
 [[headers]]
   for = "/data.json"
   [headers.values]
