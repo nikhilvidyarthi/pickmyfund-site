@@ -166,7 +166,7 @@ footer p{margin:0}
 <div class="in hero">
 <div class="eyebrow">MARKET INSIGHTS</div>
 <h1 id="headline">Indian markets, at the close.</h1>
-<p class="sub">Indices, sectors, breadth and the long view, in one place. The same rules-first lens we use for our own work, written plainly. Refreshed every hour while the market is open.</p>
+<p class="sub">Indices, sectors, breadth and the long view, in one place. The same rules-first lens we use for our own work, written plainly. Refreshed every 30 minutes while the market is open.</p>
 <div class="asof"><i aria-hidden="true"></i><span id="asof">End-of-day data</span></div>
 </div>
 
@@ -265,12 +265,12 @@ function heat(v,lo,hi){ if(v==null)return 'background:transparent';
 const nifty=D.indices.find(x=>/Nifty 50$/.test(x.name)), small=D.indices.find(x=>/Smallcap 100/i.test(x.name));
 if(nifty){ const dir=v=>v>0?'rose':v<0?'fell':'was flat';
   const dv=D.live?(v=>v>0?'is up':v<0?'is down':'is flat'):dir, dv2=D.live?(v=>v>0?'are up':v<0?'are down':'are flat'):dir;
-  let h=`The Nifty 50 ${dv(nifty.d1)} <span class="g">${Math.abs(nifty.d1).toFixed(2)}%</span>`;
-  if(small&&small.d1!=null) h+=`; small caps ${dv2(small.d1)} <span class="g">${Math.abs(small.d1).toFixed(2)}%</span>.`; else h+='.';
+  let h=`The Nifty 50 ${dv(nifty.d1)} <span class="${cls(nifty.d1)||'g'}">${f(nifty.d1)}</span>`;
+  if(small&&small.d1!=null) h+=`; small caps ${dv2(small.d1)} <span class="${cls(small.d1)||'g'}">${f(small.d1)}</span>.`; else h+='.';
   $('headline').innerHTML=h; }
 const dt=new Date(D.as_of+'T00:00:00');
 const ds=dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-$('asof').textContent=D.live?`Updated ${D.snap_ist}, ${ds} · market open, refreshed hourly`:'Closing data for '+ds;
+$('asof').textContent=D.live?`Updated ${D.snap_ist}, ${ds} · market open, refreshed every 30 minutes`:'Closing data for '+ds;
 
 /* ticker */
 const tk=[...D.indices.filter(x=>['Nifty 50','Sensex','Nifty Bank','Nifty Midcap 100','Nifty Smallcap 100'].includes(x.name)),...D.assets];
