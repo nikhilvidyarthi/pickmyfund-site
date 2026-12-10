@@ -1,8 +1,9 @@
 """Refresh site/data.json for the PickMyFund Insights page.
 
-Runs hourly from GitHub Actions during NSE hours (see .github/workflows/update-data.yml).
+Runs from GitHub Actions (see .github/workflows/update-data.yml), started every 30 minutes on weekdays by a
+Netlify scheduled function (netlify/functions/refresh-market-data.mjs); GitHub's own cron is a slower backup.
 Sources: Yahoo Finance via yfinance; NSE's daily index file (data/nse_index_eod.csv) for indices Yahoo lacks;
-TradingView's public scanner for live Nifty Midcap 100 / Smallcap 100.
+TradingView's public scanner for live quotes of the main indices during the session.
 Anything that can't be fetched keeps its previous value from site/data.json, so a
 partial outage never blanks the page.
 """
@@ -238,6 +239,7 @@ def bond_card(prev, now, log):
 
 # ---------- Fallback for NSE indices that Yahoo doesn't carry: official history from niftyindices.com ----------
 NSE_NAMES = {
+    "Nifty 50": "NIFTY 50", "Nifty Bank": "NIFTY BANK",
     "Nifty Midcap 100": "NIFTY MIDCAP 100", "Nifty Smallcap 100": "NIFTY SMALLCAP 100", "Nifty Midcap 150": "NIFTY MIDCAP 150",
     "Nifty Smallcap 250": "NIFTY SMALLCAP 250", "Nifty Next 50": "NIFTY NEXT 50", "Nifty 500": "NIFTY 500",
     "Private Banks": "NIFTY PRIVATE BANK", "Media": "NIFTY MEDIA", "Defence": "NIFTY INDIA DEFENCE", "Commodities": "NIFTY COMMODITIES",
@@ -348,7 +350,9 @@ def eod_series(name, log):
 
 
 # Live intraday level for the two broad indices Yahoo lacks (TradingView's public scanner)
-TV_LIVE = {"Nifty Midcap 100": "NSE:CNXMIDCAP", "Nifty Smallcap 100": "NSE:CNXSMALLCAP"}
+TV_LIVE = {"Nifty 50": "NSE:NIFTY", "Nifty Next 50": "NSE:NIFTYJR", "Nifty Midcap 100": "NSE:CNXMIDCAP",
+           "Nifty Smallcap 100": "NSE:CNXSMALLCAP", "Nifty 500": "NSE:CNX500", "Nifty Bank": "NSE:BANKNIFTY",
+           "Sensex": "BSE:SENSEX", "IT": "NSE:CNXIT", "Energy": "NSE:CNXENERGY", "Financial Services": "NSE:CNXFINANCE"}
 
 def tv_live(log):
     import requests
@@ -379,13 +383,41 @@ def main():
 
     sources = {}
     live = tv_live(log)
+
+    # Yahoo's daily bars for Indian indices often lag a session or two. Top every index up with
+    # NSE's own end-of-day file, then with TradingView's quote for today once the market has opened.
+    today = pd.Timestamp(now.date())
+    session_open = now.weekday() < 5 and now.time() >= dt.time(9, 15)
+    hser = {}
+    for name, s in INDICES + SECTORS:
+        c = ser.get(s)
+        if c is None or len(c) < 30:
+            continue
+        h = highs(df, s)
+        h = c.copy() if h is None else h
+        added = []
+        if name in NSE_NAMES:
+            ec, eh = eod_series(name, log)
+            if ec is not None:
+                newer = ec[ec.index > c.index[-1]]
+                if len(newer):
+                    c = pd.concat([c, newer]); h = pd.concat([h, eh.reindex(newer.index).fillna(newer)])
+                    added.append("NSE daily file")
+        if name in live and session_open and c.index[-1] < today:
+            q, qh = float(live[name][0]), float(live[name][1] or live[name][0])
+            if abs(q / float(c.iloc[-1]) - 1) > 1e-6:  # an unchanged quote means no session today (holiday)
+                c = pd.concat([c, pd.Series([q], index=[today])]); h = pd.concat([h, pd.Series([qh], index=[today])])
+                added.append("TradingView live")
+        if added:
+            ser[s], hser[s] = c, h
+            sources[name] = "Yahoo + " + " + ".join(added)
     hist = dict(prev.get("hist") or {})
 
     def build(lst, key, full):
         old = {x["name"]: x for x in prev.get(key, [])}
         out = []
         for name, s in lst:
-            c, h = ser.get(s), highs(df, s)
+            c, h = ser.get(s), hser.get(s, highs(df, s))
             stale = c is not None and len(c) > 30 and ser.get("^NSEI") is not None and c.index[-1] < ser["^NSEI"].index[-1]
             yahoo_ok = ser.get("^NSEI") is not None
             eod_flag = None
@@ -521,7 +553,7 @@ def main():
                  "snap_ist": now.strftime("%-I:%M %p IST").lower().replace(" ist", " IST") if open_now else "close",
                  "source": "Yahoo Finance via yfinance (may be delayed)"})
     if sources:
-        log.append("from NSE's daily index file (not on Yahoo): " + ", ".join(sorted(sources)))
+        log.append("topped up beyond Yahoo: " + ", ".join(f"{k} ({v})" for k, v in sorted(sources.items())))
     data["hist"] = hist
     data["warnings"] = log
     order = ["as_of", "live", "snap_ist", "source", "warnings", "indices", "sectors", "assets", "years", "breadth", "movers", "bond_meta", "bond_hist", "hist"]
