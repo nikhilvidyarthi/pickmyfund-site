@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grievance redressal | PickMyFund</title>
+<meta name="description" content="How to raise a complaint with PickMyFund and escalate it to the AMC, AMFI, SEBI SCORES and SMART ODR.">
+<link rel="canonical" href="https://pickmyfund.com/grievance.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1517;--card:#0F1F22;--line:#1F3033;--fg:#FAFAF7;--muted:#B7C2C3;--dim:#94A3A6;--gold:#C9A44C;--gold-soft:#E6C77A;--ink:#0A1517;--wa:#25D366;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:var(--gold);text-decoration:none} a:hover{color:var(--gold-soft)}
+.in{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,21,23,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+header .in{display:flex;align-items:center;gap:24px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--fg)} .logo b{font-size:20px} .logo small{display:block;font-size:11px;color:var(--dim);font-weight:500}
+.back{margin-left:auto;font-weight:600;font-size:15px}
+main{padding:64px 0 96px}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:1fr;gap:36px} main{padding:40px 0 72px} .intro .points,.intro .reach{display:none} .reach.m{display:block}}
+.reach.m{display:none;margin-top:36px}
+.back{white-space:nowrap}
+.eyebrow{font-size:13px;letter-spacing:3px;color:var(--gold);font-weight:600}
+h1{margin:14px 0 16px;font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-1.2px;font-weight:800}
+.lead{margin:0 0 28px;font-size:18px;line-height:1.6;color:var(--muted)}
+.points{list-style:none;margin:28px 0 32px;padding:0;display:flex;flex-direction:column;gap:14px}
+.points li{display:flex;gap:12px;font-size:16px;line-height:1.5;color:#DCDCD6}
+.points li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:50%;background:var(--gold)}
+.reach{border-top:1px solid var(--line);padding-top:22px;font-size:15px;line-height:1.8;color:var(--muted)}
+.reach b{color:var(--fg);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
+@media (max-width:520px){.card{padding:24px;border-radius:22px}}
+.card h2{margin:0 0 6px;font-size:24px;font-weight:700}
+.card .sub{margin:0 0 24px;font-size:15px;color:var(--dim)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media (max-width:520px){.row{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+label{font-size:14px;font-weight:600;color:#DCDCD6} label .opt{font-weight:400;color:var(--dim)}
+input,select,textarea{width:100%;background:#0A1517;border:1px solid #2A3B3E;border-radius:14px;padding:14px 16px;color:var(--fg);font-size:16px;font-family:inherit}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#94A3A6 50%),linear-gradient(135deg,#94A3A6 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 16px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px;font-size:14px;line-height:1.5;color:var(--muted)}
+.consent input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;padding:17px 28px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--ink)} .btn.gold:hover{background:var(--gold-soft)}
+.btn.wa{background:var(--wa);color:#06260F} .btn.wa:hover{filter:brightness(1.06)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.err{display:none;margin:14px 0 0;color:#E0796B;font-size:14px}
+.hp{position:absolute;left:-9999px}
+.done{display:none;text-align:left}
+.done .tick{width:56px;height:56px;border-radius:50%;background:rgba(201,164,76,.16);display:grid;place-items:center;margin-bottom:18px}
+.done h2{font-size:26px}
+.done p{margin:0 0 20px;font-size:16px;line-height:1.6;color:var(--muted)}
+.fine{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;font-size:13px;line-height:1.7;color:var(--dim)}
+.fine p{margin:0 0 8px}
+
+.doc{max-width:820px}
+.doc h1{font-size:clamp(32px,4.2vw,46px);margin:12px 0 12px}
+.doc .meta{color:var(--dim);font-size:14px;margin:0 0 36px}
+.doc h2{font-size:22px;margin:40px 0 12px;font-weight:700}
+.doc p,.doc li{font-size:16px;line-height:1.7;color:#DCDCD6}
+.doc ul,.doc ol{padding-left:22px} .doc li{margin-bottom:8px}
+.doc .box{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px 24px;margin:18px 0}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:15px}
+.doc th,.doc td{border-top:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;line-height:1.55}
+.doc th{color:var(--dim);font-size:13px;letter-spacing:1.5px;font-weight:600;border-top:0}
+.doc .tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="logo" href="index.html" aria-label="PickMyFund home">
+<svg width="32" height="32" viewBox="0 0 132 132" aria-hidden="true"><path d="M14 22 C14 12 22 6 31 11 L110 55 C119 60 119 72 110 77 L31 121 C22 126 14 120 14 110 Z" fill="none" stroke="#C9A44C" stroke-width="9" stroke-linejoin="round"></path><rect x="27" y="74" width="12" height="18" rx="2" fill="#C9A44C"></rect><rect x="45" y="61" width="12" height="31" rx="2" fill="#C9A44C"></rect><rect x="63" y="48" width="12" height="44" rx="2" fill="#C9A44C"></rect></svg>
+<span><b>pick<span style="color:var(--gold)">my</span>fund</b><small>AMFI-registered Mutual Fund Distributor</small></span>
+</a>
+<a class="back" href="index.html">← Back to home</a>
+</div></header>
+<main><div class="in doc">
+<span class="eyebrow">LEGAL</span>
+<h1>Grievance redressal</h1>
+<p class="meta">Last updated: 10 December 2026</p>
+<p>If something has gone wrong with a service we provided, we want to hear about it and put it right. Please follow the steps below.</p>
+
+<h2>Step 1: Write to us</h2>
+<div class="box">
+<p style="margin:0 0 8px"><b>Email:</b> <a href="mailto:comms@pickmyfund.com">comms@pickmyfund.com</a> (subject: "Grievance")<br>
+<b>WhatsApp / phone:</b> <a href="https://wa.me/917755947128">+91 77559 47128</a>, Monday to Friday, 10 am to 6 pm<br>
+<b>Post:</b> Agreesha Wealth Finserv LLP, Unit No. 1A, First Floor, Sampada Apartment, Shree Krishna Nagar, Senapati Bapat Road, Pune 411016</p>
+</div>
+<p>Please include your name, the investor's PAN (last four digits are enough), the scheme and folio number, the date of the transaction and what went wrong. We will acknowledge your complaint within 2 working days and aim to resolve it within 7 working days.</p>
+
+<h2>Step 2: Escalate to our Compliance Officer</h2>
+<p>If you are not satisfied with our reply, or have not heard from us within 7 working days, write to our Compliance Officer, Shreeta Rege, at <a href="mailto:comms@pickmyfund.com">comms@pickmyfund.com</a> with "Attention: Compliance Officer" in the subject. We will respond within 7 working days.</p>
+
+<h2>Step 3: The mutual fund (AMC)</h2>
+<p>For complaints about a scheme or a transaction, such as a delayed redemption, wrong NAV or units not credited, you can write to the investor relations officer of the AMC concerned. Their name, address, phone number and email are given in the scheme's Scheme Information Document and on the AMC's website. We will help you frame the complaint with your folio and transaction details.</p>
+
+<h2>Step 4: AMFI</h2>
+<p>Mutual fund distributors are registered with AMFI and must follow its Code of Conduct. If you believe we have breached it, you can raise the matter with AMFI through <a href="https://www.amfiindia.com" target="_blank" rel="noopener">amfiindia.com</a>.</p>
+
+<h2>Step 5: SEBI SCORES</h2>
+<p>If your complaint is not resolved, you can lodge it on SEBI's complaints portal, SCORES, at <a href="https://scores.sebi.gov.in" target="_blank" rel="noopener">scores.sebi.gov.in</a>. SCORES is free and lets you track the progress of your complaint.</p>
+
+<h2>Step 6: SMART ODR</h2>
+<p>If you are still not satisfied, you can start online conciliation and arbitration on SEBI's Online Dispute Resolution portal at <a href="https://smartodr.in" target="_blank" rel="noopener">smartodr.in</a>. You must first take up the complaint with the intermediary before using SMART ODR.</p>
+
+<h2>Algo strategies</h2>
+<p>Algo strategies are offered via an exchange-registered algo provider and executed through a SEBI-registered stock broker. Complaints about order execution can also be taken up with the broker and the stock exchange concerned, through SCORES and SMART ODR as above.</p>
+
+<h2>Useful links</h2>
+<ul>
+<li><a href="https://investor.sebi.gov.in" target="_blank" rel="noopener">SEBI investor website</a>, including the investor charter for mutual funds</li>
+<li><a href="https://www.amfiindia.com/locate-distributor" target="_blank" rel="noopener">Verify our ARN on AMFI</a></li>
+</ul>
+
+<div class="fine">
+<p>Mutual fund distribution is offered through Agreesha Wealth Finserv LLP, AMFI-registered Mutual Fund Distributor, ARN-271476. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+<p>See also: <a href="terms.html">Terms of use</a> · <a href="commission.html">Commission disclosure</a> · <a href="grievance.html">Grievance redressal</a> · <a href="contact.html">Contact</a></p>
+</div>
+</div></main>
+</body>
+</html>
