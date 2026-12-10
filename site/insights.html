@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://pickmyfund.com/insights.html">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PickMyFund Market Insights</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -235,7 +235,7 @@ footer p{margin:0}
 
 <div class="cta rv">
 <h2>Get the weekly note: what changed in the market, in five minutes.</h2>
-<form id="nl"><label for="nl-email" class="sr" style="position:absolute;left:-9999px">Email</label><input id="nl-email" type="email" required placeholder="you@email.com"><button type="submit">Subscribe</button><span class="ok" id="nl-ok" hidden>Thanks. You're on the list.</span></form>
+<form id="nl" name="newsletter" method="POST" action="/thanks.html" data-netlify="true"><input type="hidden" name="form-name" value="newsletter"><label for="nl-email" class="sr" style="position:absolute;left:-9999px">Email</label><input id="nl-email" name="email" type="email" required placeholder="you@email.com"><button type="submit">Subscribe</button><span class="ok" id="nl-ok" hidden>Thanks. You're on the list.</span></form>
 </div>
 </div>
 </main>
@@ -407,7 +407,7 @@ $('assets').innerHTML=D.assets.map(x=>{const y=x.unit==='%';
   return `<article class="card ac"><div class="k">${esc(x.name)}</div><div class="v num">${n(x.close, y?2:(x.close>1000?0:2))}${x.unit||''}</div><div class="r num">${r}</div>${x.note?`<div class="r" style="font-size:12px">${esc(x.note)}</div>`:''}</article>`}).join('');
 
 /* newsletter (no backend yet) */
-$('nl').addEventListener('submit',e=>{e.preventDefault();$('nl-ok').hidden=false;e.target.querySelector('input').value=''});
+$('nl').addEventListener('submit',e=>{e.preventDefault();const f=e.target;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).finally(()=>{$('nl-ok').hidden=false;$('nl-email').value=''})});
 
 /* reveal */
 const els=document.querySelectorAll('.rv');
