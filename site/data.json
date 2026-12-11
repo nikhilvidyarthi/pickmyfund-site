@@ -4,6 +4,7 @@
  "snap_ist": "close",
  "source": "Yahoo Finance via yfinance (may be delayed)",
  "warnings": [
+  "10Y yield: CCIL fetch failed (no 10-year GS bond found; tables=7, rows=[1, 1, 1, 1, 1, 1, 1], sample=[[['No data available in table']], [['No data available in table']], [['No data available in table']]]); kept previous",
   "topped up beyond Yahoo: Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Defence (NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Media (NSE daily file), Nifty Midcap 100 (NSE daily file + TradingView live), Nifty Smallcap 100 (NSE daily file + TradingView live), Oil & Gas (NSE daily file), Private Banks (NSE daily file)"
  ],
  "indices": [
@@ -137,19 +138,19 @@
   },
   {
    "name": "Sensex",
-   "close": 84605.19,
-   "d1": 0.91,
-   "w1": 0.96,
-   "m1": 3.33,
-   "m3": 13.14,
-   "m6": 14.59,
-   "ytd": -0.72,
-   "y1": -0.25,
-   "offHigh": -1.49,
+   "close": 84623.56,
+   "d1": 0.93,
+   "w1": 0.99,
+   "m1": 3.35,
+   "m3": 13.16,
+   "m6": 14.62,
+   "ytd": -0.7,
+   "y1": -0.23,
+   "offHigh": -1.47,
    "a50": true,
    "a200": true,
    "y3": 6.56,
-   "y5": 7.55
+   "y5": 7.56
   }
  ],
  "sectors": [
@@ -476,22 +477,22 @@
   {
    "name": "Gold ($/oz)",
    "unit": "",
-   "close": 3753.7,
-   "d1": 0.21,
-   "w1": -0.78,
-   "m1": -6.17,
-   "ytd": -13.53,
-   "y1": -12.97
+   "close": 3755.0,
+   "d1": 0.25,
+   "w1": -0.75,
+   "m1": -6.14,
+   "ytd": -13.5,
+   "y1": -12.94
   },
   {
    "name": "Silver ($/oz)",
    "unit": "",
-   "close": 44.17,
-   "d1": 0.62,
-   "w1": -3.3,
-   "m1": -14.85,
-   "ytd": -37.01,
-   "y1": -30.9
+   "close": 44.22,
+   "d1": 0.73,
+   "w1": -3.19,
+   "m1": -14.76,
+   "ytd": -36.94,
+   "y1": -30.82
   },
   {
    "name": "USD/INR",
@@ -627,7 +628,7 @@
      12.85,
      31.77,
      73.45,
-     -10.98
+     -10.95
     ]
    },
    {
@@ -7316,7 +7317,7 @@
     84406.94,
     84512.45,
     83839.77,
-    84605.19
+    84623.56
    ]
   },
   "Nifty Midcap 100": {
@@ -10136,7 +10137,7 @@
     3797.1,
     3801.8,
     3745.8,
-    3753.7
+    3755.0
    ]
   },
   "S&P 500": {
