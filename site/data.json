@@ -486,12 +486,12 @@
   {
    "name": "USD/INR",
    "unit": "",
-   "close": 92.75,
-   "d1": 0.27,
-   "w1": 0.54,
-   "m1": -1.26,
-   "ytd": 3.32,
-   "y1": 3.29
+   "close": 92.42,
+   "d1": -0.35,
+   "w1": 0.18,
+   "m1": -1.36,
+   "ytd": 2.95,
+   "y1": 2.4
   },
   {
    "name": "India 10Y G-sec yield",
@@ -504,7 +504,7 @@
    "d1": null,
    "m1": null,
    "y1": null,
-   "note": "06.94 GS 2036 · CCIL NDS-OM 8:50 am"
+   "note": "06.94 GS 2036 · CCIL NDS-OM 10:01 am"
   },
   {
    "name": "S&P 500",
@@ -731,7 +731,7 @@
  "bond_meta": {
   "security": "06.94 GS 2036",
   "maturity": "2036-05-11",
-  "time": "8:50 am",
+  "time": "10:01 am",
   "source": "CCIL NDS-OM"
  },
  "bond_hist": {
