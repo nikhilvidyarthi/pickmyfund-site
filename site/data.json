@@ -4,8 +4,7 @@
  "snap_ist": "close",
  "source": "Yahoo Finance via yfinance (may be delayed)",
  "warnings": [
-  "10Y yield: CCIL fetch failed (Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\nwaiting for locator(\"table.dataTable tbody tr\") to be visible\n); kept previous",
-  "topped up beyond Yahoo: Auto (Yahoo + NSE daily file), Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Consumption (Yahoo + NSE daily file), Defence (NSE daily file), Energy (Yahoo + NSE daily file), FMCG (Yahoo + NSE daily file), Financial Services (Yahoo + NSE daily file), Healthcare (NSE daily file), IT (Yahoo + NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Infrastructure (Yahoo + NSE daily file), Media (NSE daily file), Metal (Yahoo + NSE daily file), Nifty 50 (Yahoo + NSE daily file), Nifty 500 (Yahoo + NSE daily file), Nifty Bank (Yahoo + NSE daily file), Nifty Midcap 100 (NSE daily file), Nifty Midcap 150 (Yahoo + NSE daily file), Nifty Next 50 (Yahoo + NSE daily file), Nifty Smallcap 100 (NSE daily file), Nifty Smallcap 250 (Yahoo + NSE daily file), Oil & Gas (NSE daily file), PSE (Yahoo + NSE daily file), PSU Banks (Yahoo + NSE daily file), Pharma (Yahoo + NSE daily file), Private Banks (NSE daily file), Realty (Yahoo + NSE daily file)"
+  "topped up beyond Yahoo: Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Defence (NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Media (NSE daily file), Nifty Midcap 100 (NSE daily file), Nifty Smallcap 100 (NSE daily file), Oil & Gas (NSE daily file), Private Banks (NSE daily file)"
  ],
  "indices": [
   {
@@ -138,25 +137,25 @@
   },
   {
    "name": "Sensex",
-   "close": 83839.77,
-   "d1": -0.8,
-   "w1": 0.57,
-   "m1": 3.37,
-   "m3": 11.93,
-   "m6": 13.32,
-   "ytd": -1.62,
-   "y1": -0.65,
-   "offHigh": -2.38,
+   "close": 84605.19,
+   "d1": 0.91,
+   "w1": 0.96,
+   "m1": 3.33,
+   "m3": 13.14,
+   "m6": 14.59,
+   "ytd": -0.72,
+   "y1": -0.25,
+   "offHigh": -1.49,
    "a50": true,
    "a200": true,
-   "y3": 6.29,
-   "y5": 7.36
+   "y3": 6.56,
+   "y5": 7.55
   }
  ],
  "sectors": [
   {
    "name": "IT",
-   "close": 34191.6,
+   "close": 34191.65,
    "d1": -0.88,
    "w1": 3.85,
    "m1": 5.87,
@@ -467,75 +466,75 @@
   {
    "name": "Gold ($/oz)",
    "unit": "",
-   "close": 3742.3,
-   "d1": -0.09,
-   "w1": -1.08,
-   "m1": -6.45,
-   "ytd": -13.79,
-   "y1": -13.23
+   "close": 3753.4,
+   "d1": 0.2,
+   "w1": -0.79,
+   "m1": -6.18,
+   "ytd": -13.54,
+   "y1": -12.97
   },
   {
    "name": "Silver ($/oz)",
    "unit": "",
-   "close": 43.7,
-   "d1": -0.46,
-   "w1": -4.34,
-   "m1": -15.77,
-   "ytd": -37.69,
-   "y1": -31.64
+   "close": 43.88,
+   "d1": -0.04,
+   "w1": -3.94,
+   "m1": -15.41,
+   "ytd": -37.43,
+   "y1": -31.35
   },
   {
    "name": "USD/INR",
    "unit": "",
-   "close": 92.32,
-   "d1": -0.19,
-   "w1": 0.07,
-   "m1": -1.71,
-   "ytd": 2.84,
-   "y1": 2.81
+   "close": 92.75,
+   "d1": 0.27,
+   "w1": 0.54,
+   "m1": -1.26,
+   "ytd": 3.32,
+   "y1": 3.29
   },
   {
    "name": "India 10Y G-sec yield",
    "unit": "%",
-   "close": 7.223,
-   "pp": -0.03,
-   "m1pp": 0.01,
+   "close": 7.229,
+   "pp": 0.01,
+   "m1pp": -0.02,
    "ytdpp": 0.62,
    "y1pp": 0.68,
    "d1": null,
    "m1": null,
    "y1": null,
-   "note": "06.94 GS 2036 · CCIL NDS-OM 4:31 pm"
+   "note": "06.94 GS 2036 · CCIL NDS-OM 8:50 am"
   },
   {
    "name": "S&P 500",
    "unit": "",
-   "close": 7069.13,
-   "d1": 0.32,
-   "w1": -3.12,
-   "m1": -7.22,
-   "ytd": 3.27,
-   "y1": 2.44
+   "close": 7066.17,
+   "d1": 0.28,
+   "w1": -3.16,
+   "m1": -7.26,
+   "ytd": 3.22,
+   "y1": 2.39
   },
   {
    "name": "Nasdaq 100",
    "unit": "",
-   "close": 26281.62,
-   "d1": 1.16,
-   "w1": -2.28,
-   "m1": -7.38,
-   "ytd": 4.09,
-   "y1": 2.32
+   "close": 26312.85,
+   "d1": 1.28,
+   "w1": -2.17,
+   "m1": -7.27,
+   "ytd": 4.21,
+   "y1": 2.44
   },
   {
    "name": "India VIX",
    "unit": "",
-   "close": 14.52,
-   "d1": 0.48,
-   "w1": -5.16,
-   "m1": -16.65,
-   "ytd": 53.16,
-   "y1": 33.09
+   "close": 14.85,
+   "d1": 2.27,
+   "w1": -1.39,
+   "m1": -15.43,
+   "ytd": 56.65,
+   "y1": 42.79
   }
  ],
  "years": {
@@ -618,7 +617,7 @@
      12.85,
      31.77,
      73.45,
-     -11.35
+     -10.67
     ]
    },
    {
@@ -635,7 +634,7 @@
      23.57,
      28.53,
      21.79,
-     6.2
+     6.65
     ]
    }
   ],
@@ -732,7 +731,7 @@
  "bond_meta": {
   "security": "06.94 GS 2036",
   "maturity": "2036-05-11",
-  "time": "4:31 pm",
+  "time": "8:50 am",
   "source": "CCIL NDS-OM"
  },
  "bond_hist": {
@@ -775,7 +774,8 @@
   "2026-12-08": 7.2879,
   "2026-12-09": 7.2443,
   "2026-12-10": 7.2548,
-  "2026-12-11": 7.2234
+  "2026-12-11": 7.2234,
+  "2026-12-12": 7.2286
  },
  "hist": {
   "Nifty 50": {
@@ -6572,7 +6572,6 @@
     20378,
     20388,
     20395,
-    20398,
     20399,
     20402,
     20403,
@@ -6841,7 +6840,8 @@
     20794,
     20795,
     20796,
-    20797
+    20797,
+    20798
    ],
    "c": [
     56747.14,
@@ -7038,7 +7038,6 @@
     83952.19,
     84778.84,
     83978.49,
-    83311.01,
     83216.28,
     83535.35,
     83871.32,
@@ -7307,7 +7306,8 @@
     84478.13,
     84406.94,
     84512.45,
-    83839.77
+    83839.77,
+    84605.19
    ]
   },
   "Nifty Midcap 100": {
@@ -10127,7 +10127,7 @@
     3797.1,
     3801.8,
     3745.8,
-    3742.3
+    3753.4
    ]
   },
   "S&P 500": {
@@ -11077,7 +11077,7 @@
     7257.08,
     7258.07,
     7046.57,
-    7069.13
+    7066.17
    ]
   }
  }
