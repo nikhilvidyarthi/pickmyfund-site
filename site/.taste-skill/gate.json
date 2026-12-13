@@ -1,0 +1,712 @@
+{
+ "start": "2026-12-13T03:01:13.540Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-13T03:10:20.767Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 14,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-13T03:12:47.534Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 10,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "redesign.html",
+  "url": null,
+  "root": null,
+  "kind": "service",
+  "category": "mutual fund distribution and rules-based investing",
+  "primary": "Check my portfolio",
+  "rounds": 3,
+  "start": "2026-12-13T03:01:13.540Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "fae41185db061b79:b2b8cca9",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "fae41185db061b79",
+ "page": "redesign.html",
+ "found": {
+  "fails": [
+   {
+    "check": "sample-label",
+    "where": "section#fund-houses > div.wrap > div.legal-notes > p:nth-of-type(4) \"Past performance does not guarantee futu\"",
+    "msg": "a note that the page's names or figures are examples (\"Pictures of the engines on this site are for illus\"): it reads as an apology and undercuts every claim",
+    "fix": "drop the \"sample\" tags and any note that names and figures are examples: take each from the brief, or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "sample-label"
+    ],
+    "wheres": [
+     "section#fund-houses > div.wrap > div.legal-notes > p:nth-of-type(4) \"Past performance does not guarantee futu\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#services \"Four ways to work with us\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#services \"Four ways to work with us\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#fund-houses \"39 mutual fund houses and 6 SIFs\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#fund-houses \"39 mutual fund houses and 6 SIFs\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > h3 \"Screen every stock\"",
+    "msg": "\"Screen every stock\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Rank and rebalance\", \"Report what changed\", \"Nikhil Vidyarthi\", \"Ruchi Rathi\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > h3 \"Screen every stock\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "section#fund-houses > div.wrap > div.legal-notes > p:nth-of-type(3) \"Stock trading is offered through Stock H\"",
+    "msg": "left edge at 736px, 4px off a common edge of its section at 732px (9 elements); 1 more in this section off the grid too (p:nth-of-type(4) at 736px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "section#fund-houses > div.wrap > div.legal-notes > p:nth-of-type(3) \"Stock trading is offered through Stock H\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#services / section#team",
+    "msg": "488px between these sections, +65% against the median 296px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#services / section#team"
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.closing__cta.close--photo > div.section-head--split > div > p.t-lead \"+91 77559 47128\"",
+    "msg": "a phone number in international format: \"+91 77559 47128\"; a visitor can dial it and reach a stranger (and 1 more like it: div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1) > a)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.closing__cta.close--photo > div.section-head--split > div > p.t-lead \"+91 77559 47128\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#fund-houses \"39 mutual fund houses and 6 SIFsWe are e\"",
+    "msg": "the section's content does not fit it: its lowest content ends 874px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#fund-houses \"39 mutual fund houses and 6 SIFsWe are e\"",
+     "#fund-houses section.section \"39 mutual fund houses and 6 SIFs\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "at 320px wide it runs 32px past the screen's right edge (cut there: the page clips what runs past it)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "header.nav > div.wrap.nav__bar > button.nav__toggle"
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#fund-houses p \"Stock trading is offered through\"",
+    "msg": "starts at x 736; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#fund-houses p \"Stock trading is offered through\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#fund-houses p \"Past performance does not guaran\"",
+    "msg": "starts at x 736; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#fund-houses p \"Past performance does not guaran\""
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#services section.section \"Four ways to work with us Start \"",
+    "msg": "its content fills 48% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#services section.section \"Four ways to work with us Start \""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "section#fund-houses > div.wrap > div.legal-notes > p:nth-of-type(2) \"Top 20, SPX Top 20 and the Algo Desk are\"",
+    "msg": "its last line sits 26px above the lower edge of section#fund-houses, where the ground changes to the footer",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#method \"One rulebook in 3 steps, every week Scre\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#method > div.wrap.mo-pc__grid \"One rulebook in 3 steps, every week Scre\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#method \"One rulebook in 3 steps, every week\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#team / section#fund-houses",
+    "msg": "204px between these sections, -31% against the median 296px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#fund-houses / footer#contact",
+    "msg": "143px between these sections, -52% against the median 296px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#engines / section#method",
+    "msg": "uneven space at the edge of a band: 248px outside its edge, 72px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.wrap > div.closing__cta.close--photo > div.close__media > img \"pune-a.jpg\"",
+    "msg": "7 photographs in more than one look: lightness from 0.12 to 0.68; the odd one out is pune-a.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"PickMyFund\"",
+    "msg": "\"PickMyFund\" opens a section headed \"Mutual funds and rules-based investing, Pune\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"Top 20 IndiaTwenty NSE stocks, ranked we\"",
+    "msg": "\"Top 20 IndiaTwenty NSE stocks, ranked we\" opens a section headed \"Four engines, one test\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1) \"Select 5Five mutual funds, by rank\"",
+    "msg": "\"Select 5Five mutual funds, by rank\" opens a section headed \"Four engines, one test\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"Algo DeskMarket-neutral F&O and crude\"",
+    "msg": "\"Algo DeskMarket-neutral F&O and crude\" opens a section headed \"Four engines, one test\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Method\"",
+    "msg": "\"Method\" opens a section headed \"One rulebook in 3 steps, every week\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Services\"",
+    "msg": "\"Services\" opens a section headed \"Four ways to work with us\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link \"Team\"",
+    "msg": "\"Team\" opens a section headed \"The three partners\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"Top 20 IndiaTwenty NSE stocks,\"",
+    "msg": "4 entries of one menu go to the same place (#engines): \"Top 20 IndiaTwenty NSE stocks,\", \"SPX Top 20The same test on the\", \"Select 5Five mutual funds, by \", \"Algo DeskMarket-neutral F&O an\"",
+    "fix": "give each menu entry its own target (its section, its tab, its page), or show fewer entries",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#services \"Four ways to work with us\"",
+    "msg": "36% of the section is empty: 256px under its last (li:nth-of-type(4)), in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"check my portfolio\"",
+    "msg": "\"check my portfolio\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#services / section#team",
+    "msg": "488px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#services \"Four ways to work with us Start with a f\"",
+    "msg": "the content fills 45.7% of the section's height (412 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Screen every stock After Friday's close \"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Rank and rebalance Every name ge\", \"Report what changed You get a we\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "div.wrap > div.closing__cta.close--photo > div.close__media > img \"pune-a.jpg\"",
+    "msg": "2 photographs are 3x or more wider than drawn on the phone, with no srcset: pune-a.jpg is 1280px (285 KB) for a 342px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 119,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#services \"Four ways to work with us\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#services \"Four ways to work with us\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#fund-houses \"39 mutual fund houses and 6 SIFs\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#fund-houses \"39 mutual fund houses and 6 SIFs\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > h3 \"Screen every stock\"",
+   "msg": "\"Screen every stock\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Rank and rebalance\", \"Report what changed\", \"Nikhil Vidyarthi\", \"Ruchi Rathi\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > h3 \"Screen every stock\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "section#fund-houses > div.wrap > div.legal-notes > p:nth-of-type(3) \"Stock trading is offered through Stock H\"",
+   "msg": "left edge at 736px, 4px off a common edge of its section at 732px (9 elements); 1 more in this section off the grid too (p:nth-of-type(4) at 736px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "section#fund-houses > div.wrap > div.legal-notes > p:nth-of-type(3) \"Stock trading is offered through Stock H\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#services / section#team",
+   "msg": "488px between these sections, +65% against the median 296px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#services / section#team"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#fund-houses \"39 mutual fund houses and 6 SIFsWe are e\"",
+   "msg": "the section's content does not fit it: its lowest content ends 874px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#fund-houses \"39 mutual fund houses and 6 SIFsWe are e\"",
+    "#fund-houses section.section \"39 mutual fund houses and 6 SIFs\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+   "msg": "at 320px wide it runs 32px past the screen's right edge (cut there: the page clips what runs past it)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "header.nav > div.wrap.nav__bar > button.nav__toggle"
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#fund-houses p \"Stock trading is offered through\"",
+   "msg": "starts at x 736; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#fund-houses p \"Stock trading is offered through\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#fund-houses p \"Past performance does not guaran\"",
+   "msg": "starts at x 736; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#fund-houses p \"Past performance does not guaran\""
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#services section.section \"Four ways to work with us Start \"",
+   "msg": "its content fills 48% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#services section.section \"Four ways to work with us Start \""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "sample-label",
+   "where": "section#fund-houses > div.wrap > div.legal-notes > p:nth-of-type(4) \"Past performance does not guarantee futu\"",
+   "msg": "a note that the page's names or figures are examples (\"Pictures of the engines on this site are for illus\"): it reads as an apology and undercuts every claim",
+   "fix": "drop the \"sample\" tags and any note that names and figures are examples: take each from the brief, or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "sample-label"
+   ],
+   "wheres": [
+    "section#fund-houses > div.wrap > div.legal-notes > p:nth-of-type(4) \"Past performance does not guarantee futu\""
+   ],
+   "reason": "Regulatory disclaimer the client must show (AMFI and SEBI); it is not a sample note."
+  },
+  {
+   "check": "phone-number",
+   "where": "div.closing__cta.close--photo > div.section-head--split > div > p.t-lead \"+91 77559 47128\"",
+   "msg": "a phone number in international format: \"+91 77559 47128\"; a visitor can dial it and reach a stranger (and 1 more like it: div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1) > a)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.closing__cta.close--photo > div.section-head--split > div > p.t-lead \"+91 77559 47128\""
+   ],
+   "reason": "The client's own published WhatsApp and phone number, given in the brief."
+  }
+ ],
+ "warnCount": 25,
+ "at": "2026-12-13T03:12:47.535Z"
+}
