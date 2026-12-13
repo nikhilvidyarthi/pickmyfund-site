@@ -1,0 +1,12 @@
+[
+ {
+  "check": "sample-label",
+  "target": "legal-notes",
+  "reason": "Regulatory disclaimer the client must show (AMFI and SEBI); it is not a sample note."
+ },
+ {
+  "check": "phone-number",
+  "target": "+91 77559 47128",
+  "reason": "The client's own published WhatsApp and phone number, given in the brief."
+ }
+]
