@@ -1,0 +1,35 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f33161163.webp",
+   "files": [
+    "photo-f33161163-500.webp",
+    "photo-f33161163-960.webp",
+    "photo-f33161163.webp"
+   ],
+   "id": "f33161163",
+   "alt": "Skyline of Pune city as seen from The Westin Koregaon Park",
+   "by": "Randy Breese",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Skyline_of_Pune_city_as_seen_from_The_Westin_Koregaon_Park.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f73646510.webp",
+   "files": [
+    "photo-f73646510-500.webp",
+    "photo-f73646510-960.webp",
+    "photo-f73646510.webp"
+   ],
+   "id": "f73646510",
+   "alt": "Pune City Jpg",
+   "by": "Chaitanya Bhagwat",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pune_City_Jpg_(157857217).jpeg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
