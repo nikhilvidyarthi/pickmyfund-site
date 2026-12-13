@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="PickMyFund: rules-first investing. Mutual fund distribution, Top 20 India, SPX Top 20 and the Algo Desk, from Pune.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<title>PickMyFund test page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A1517}
+a{color:#C9A44C;text-decoration:none}a:hover{color:#E6C77A}
+</style>
+<style>
+html{scroll-behavior:smooth} :root{color-scheme:dark;background:#0A1517} body{background:#0A1517;color:#FAFAF7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:#0A1517}
+header{top:env(safe-area-inset-top,0px)!important} *{box-sizing:border-box}
+header{transition:background .3s, box-shadow .3s}
+header nav{transition:padding .3s}
+header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+header.scrolled nav{padding-top:10px!important;padding-bottom:10px!important}
+/* ambient glow */
+.amb{position:absolute;left:0;right:0;top:0;height:860px;overflow:hidden;pointer-events:none;z-index:0}
+.amb i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+.amb i:nth-child(1){width:520px;height:520px;background:#C9A44C;left:58%;top:8%;opacity:.16}
+.amb i:nth-child(2){width:600px;height:600px;background:#14454A;left:-8%;top:30%;animation-duration:24s}
+.amb i:nth-child(3){width:380px;height:380px;background:#C9A44C;left:30%;top:60%;opacity:.08;animation-duration:20s}
+@keyframes drift{to{transform:translate(60px,-40px) scale(1.15)}}
+#capital::before{content:'';position:absolute;width:700px;height:700px;right:-200px;top:-200px;border-radius:50%;background:#C9A44C;opacity:.09;filter:blur(110px);animation:drift 22s ease-in-out infinite alternate}
+#capital > div{position:relative}
+/* hero phases */
+.ph{transition:color .4s, letter-spacing .4s}
+#top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#0A1517);z-index:-1;pointer-events:none}
+@media (max-width: 760px){#heroStage{min-height:360px!important}}
+.ph.on{color:#C9A44C!important}
+/* headline */
+h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+h1 .uline{background:linear-gradient(#C9A44C,#C9A44C) 0 100%/0% 6px no-repeat;padding-bottom:4px;animation:ul 1s cubic-bezier(.6,0,.2,1) 1.4s forwards}
+@keyframes ul{to{background-size:100% 6px}}
+/* reveals */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+#diff-h + div > div.rv{transform:translateX(-30px)}
+#diff-h + div > div.rv.in{transform:none}
+#diff-h + div > div > div:last-child{position:relative}
+#diff-h + div > div:not(:first-child) > div:last-child::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#C9A44C;transform:scaleY(0);transform-origin:top;transition:transform .8s .4s}
+#diff-h + div > div.in > div:last-child::before{transform:scaleY(1)}
+/* value statement */
+#valueStatement .vw{transition:opacity .35s, color .35s;opacity:.22}
+#valueStatement .vw.lit{opacity:1}
+/* process bars */
+.step::before{content:'';position:absolute;left:0;top:-2px;height:2px;width:100%;background:#C9A44C;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.step.in::before{transform:scaleX(1)}
+/* discipline swipe */
+.swipe{display:inline-block;max-width:100%;font-weight:800;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.2px;padding:10px 22px;border-radius:8px;color:#94A3A6;background:linear-gradient(#C9A44C,#C9A44C) 0 0/0% 100% no-repeat;transition:background-size 1.1s cubic-bezier(.6,0,.2,1) .2s, color .5s .7s}
+.swipe.in{background-size:100% 100%;color:#0A1517}
+/* card spotlight + lift */
+.glow{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .45s, opacity .9s cubic-bezier(.2,.7,.2,1)}
+.glow::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(201,164,76,.14),transparent 45%)}
+.glow:hover{transform:translateY(-6px)!important;box-shadow:0 24px 60px rgba(0,0,0,.35);border-color:#A0803E!important}
+.glow:hover::after{opacity:1}
+/* count-up landing */
+[data-to]{display:inline-block;transition:text-shadow .6s}
+[data-to].landed{animation:pulse 1.2s ease-out}
+@keyframes pulse{0%{text-shadow:0 0 0 rgba(201,164,76,0)}30%{text-shadow:0 0 40px rgba(201,164,76,.7);color:#F3DFA8}100%{text-shadow:0 0 0 rgba(201,164,76,0)}}
+/* primary buttons */
+.shine{position:relative;overflow:hidden;transition:transform .2s, box-shadow .3s}
+.shine::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sh 4.5s ease-in-out infinite}
+.shine:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,164,76,.35)}
+@keyframes sh{0%,70%{left:-60%}100%{left:130%}}
+a{transition:color .2s}
+@media (max-width: 760px){header nav > div:nth-child(2){display:none!important} header nav a.login{display:none} header nav{gap:12px!important;justify-content:space-between} header nav a.shine{display:none!important} #diff-h + div > div:first-child{display:none!important} #diff-h + div > div:not(:first-child){flex-direction:column} #diff-h + div > div:not(:first-child) > div{flex:none!important;padding:18px 20px!important} #diff-h + div > div:not(:first-child) > div:first-child{font-size:16px!important;padding-bottom:12px!important} #diff-h + div > div:not(:first-child) > div:first-child::before{content:'THE USUAL WAY';display:block;font-size:11px;letter-spacing:2px;font-weight:700;color:#94A3A6;margin-bottom:6px} #diff-h + div > div:not(:first-child) > div:last-child{display:flex;flex-direction:column;font-size:17px!important} #diff-h + div > div:not(:first-child) > div:last-child::after{content:'PICKMYFUND';order:-1;display:block;font-size:11px;letter-spacing:2px;font-weight:700;color:#C9A44C;margin-bottom:6px} header nav small{white-space:nowrap} header nav{padding:12px 16px!important;flex-wrap:nowrap!important} header nav > a span span:last-child{display:none} header nav > a > span{font-size:20px!important} section > div, section{padding-left:20px!important;padding-right:20px!important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#valueStatement .vw{opacity:1}.swipe{background-size:100% 100%;color:#0A1517}.step::before{transform:scaleX(1)}}
+/* engines: fanned cards */
+.efan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.etabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.etab{font:600 15px Inter,system-ui,sans-serif;color:#C9CFCF;background:none;border:1.5px solid #2A3B3E;border-radius:999px;padding:10px 18px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.etab:hover{border-color:#A0803E;color:#FAFAF7}
+.etab.on{background:#C9A44C;border-color:#C9A44C;color:#0A1517}
+.epane{display:none;flex-direction:column;gap:18px;min-height:300px}
+.epane.on{display:flex;animation:epin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes epin{from{opacity:0;transform:translateY(12px)}}
+.epane__tag{font-size:16px;font-weight:700}.epane__tag span{color:#C9A44C;font-weight:600;font-size:14px;margin-left:6px}
+.epane h3{margin:0;font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.6px;line-height:1.15}
+.epane p{margin:0;font-size:17px;line-height:1.6;color:#B7C2C3;max-width:46ch}
+.epane a{font-weight:600;font-size:16px}
+.efan__stage{position:relative;height:620px;perspective:1600px;perspective-origin:50% 30%}
+.efan__cards{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(26deg + var(--py,0deg))) rotateY(calc(-6deg + var(--px,0deg))) rotateZ(9deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ecard{--dot:#C9A44C;position:absolute;left:0;top:0;width:400px;height:252px;border-radius:22px;border:1px solid rgba(255,255,255,.14);padding:0;cursor:pointer;font-family:Inter,system-ui,sans-serif;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);transform:translate3d(var(--x),var(--y),var(--z,0px));transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s,box-shadow .4s}
+.ecard:nth-child(1){--x:0px;--y:0px;z-index:4}
+.ecard:nth-child(2){--x:86px;--y:128px;z-index:3}
+.ecard:nth-child(3){--x:172px;--y:256px;z-index:2}
+.ecard:nth-child(4){--x:258px;--y:384px;z-index:1}
+.ecard--top20{background:linear-gradient(135deg,#F3EEDF,#DDD6C2);color:#17282B;--dot:#B8862B}
+.ecard--spx{background:linear-gradient(135deg,#16292D,#0D1B1E);color:#DCE3E3}
+.ecard--algo{background:linear-gradient(135deg,#D9B560,#B98F35);color:#1B1606;--dot:#0A1517}
+.ecard--select5{background:linear-gradient(135deg,#255048,#17352F);color:#DDE9E4;--dot:#E6C77A}
+.ecard .art{position:absolute;right:26px;top:24px;width:230px;height:136px}
+.ecard__no{position:absolute;left:26px;top:22px;font-size:13px;font-weight:600;letter-spacing:2px;opacity:.7}
+.ecard__name{position:absolute;left:26px;bottom:22px;font-size:22px;font-weight:800;letter-spacing:-.4px}
+.ecard__brand{position:absolute;right:26px;bottom:24px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;opacity:.85}
+.efan .ecard{filter:brightness(.72) saturate(.85)}
+.efan .ecard.on{filter:none;--z:70px;transform:translate3d(calc(var(--x) - 26px),calc(var(--y) - 22px),var(--z));box-shadow:0 50px 90px rgba(0,0,0,.6),0 0 0 1.5px rgba(201,164,76,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.efan .ecard:hover{filter:none}
+@media (max-width: 1100px){.efan{grid-template-columns:1fr}.efan__stage{height:560px;max-width:760px;margin:0 auto;width:100%}}
+@media (max-width: 760px){.efan{gap:8px}.efan__stage{height:400px;order:-1}.ecard{width:236px;height:150px;border-radius:14px}
+.ecard:nth-child(2){--x:38px;--y:76px}.ecard:nth-child(3){--x:76px;--y:152px}.ecard:nth-child(4){--x:114px;--y:228px}
+.ecard .art{width:128px;height:76px;right:14px;top:14px}.ecard__no{left:14px;top:12px;font-size:11px}.ecard__name{left:14px;bottom:12px;font-size:15px}.ecard__brand{right:14px;bottom:13px;font-size:10px;gap:4px}.ecard__brand svg{width:12px;height:12px}
+.efan .ecard.on{transform:translate3d(calc(var(--x) - 12px),calc(var(--y) - 10px),40px)}.epane{min-height:0}.etabs{margin-bottom:22px}.etab{padding:9px 14px;font-size:14px}}
+@media (prefers-reduced-motion: reduce){.efan__cards,.ecard{transition:none}}
+#heroCap{font-size:17px;font-weight:600;color:#DCDCD6;min-height:26px;line-height:1.5}
+#heroCap::after{content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:#C9A44C;animation:capb 1s steps(1) infinite}
+@keyframes capb{50%{opacity:0}}
+@media (max-width:760px){#heroCap{font-size:15px}}
+/* test page: nebula behind the hero only */
+.amb{height:920px;background:radial-gradient(1200px 700px at 70% 35%,#0B1E3F 0,#070D1A 55%,#0A1517 100%)}
+.amb i{filter:blur(110px);mix-blend-mode:screen;animation-duration:26s}
+.amb i:nth-child(1){width:760px;height:560px;background:#1E4FA8;left:48%;top:4%;opacity:.42}
+.amb i:nth-child(2){width:640px;height:640px;background:#123A7A;left:-10%;top:26%;opacity:.38;animation-duration:32s}
+.amb i:nth-child(3){width:520px;height:420px;background:#3B6FD4;left:62%;top:46%;opacity:.26;animation-duration:22s}
+.amb i:nth-child(4){width:420px;height:320px;background:#C9A44C;left:70%;top:20%;opacity:.10;animation-duration:30s}
+.amb i:nth-child(5){width:900px;height:300px;background:#0E2C63;left:20%;top:62%;opacity:.4;animation-duration:36s}
+.amb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:240px;background:linear-gradient(transparent,#0A1517)}
+#top::after{display:none}
+#heroCap{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;font-weight:500;letter-spacing:.2px;color:#DCE6FF}
+</style>
+</head>
+<body style="margin:0">
+<div style="font-family: Inter, system-ui, sans-serif; color: #FAFAF7; background: #0A1517; min-height: 100vh">
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(10,21,23,0.92); border-bottom: 1px solid #1C2A2D">
+<nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="#top" aria-label="PickMyFund home" style="display: flex; align-items: center; gap: 12px; color: #FAFAF7">
+<svg width="34" height="34" viewBox="0 0 132 132" aria-hidden="true"><path d="M14 22 C14 12 22 6 31 11 L110 55 C119 60 119 72 110 77 L31 121 C22 126 14 120 14 110 Z" fill="none" stroke="#C9A44C" stroke-width="9" stroke-linejoin="round"></path><rect x="27" y="74" width="12" height="18" rx="2" fill="#C9A44C"></rect><rect x="45" y="61" width="12" height="31" rx="2" fill="#C9A44C"></rect><rect x="63" y="48" width="12" height="44" rx="2" fill="#C9A44C"></rect></svg>
+<div style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 22px; font-weight: 700; letter-spacing: -0.3px">pick<span style="color: #C9A44C">my</span>fund<span style="font-weight: 400; font-size: 13px; color: #94A3A6">.com</span></span><small style="display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.2px; color: #B7C2C3; margin-top: 2px">AMFI-registered Mutual Fund Distributor</small></div>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; flex: 1 1 400px; justify-content: center; font-size: 15px; font-weight: 500">
+<a href="#engines" style="color: #C9CFCF">Our engines</a>
+<a href="#help" style="color: #C9CFCF">How we help</a>
+<a href="#capital" style="color: #C9CFCF">Capital raising</a>
+<a href="#team" style="color: #C9CFCF">Our team</a>
+<a href="insights.html" style="color: #C9CFCF">Insights</a>
+</div>
+<div style="display: flex; gap: 12px; align-items: center">
+<a href="https://cloud.mprofit.in" target="_blank" rel="noopener" class="login" style="color: #FAFAF7; font-size: 15px; font-weight: 500; padding: 12px 8px">Client login</a>
+<a href="contact.html?for=checkup" style="background: #C9A44C; color: #0A1517; font-size: 15px; font-weight: 700; padding: 13px 22px; border-radius: 999px">Check my portfolio</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<section id="top" style="position: relative; z-index: 1; isolation: isolate; max-width: 1240px; margin: 0 auto; padding: 96px 32px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<canvas id="heroCanvas" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none"></canvas>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="align-self: flex-start; border: 1.5px solid #C9A44C; color: #C9A44C; border-radius: 999px; padding: 9px 20px; font-size: 13px; font-weight: 600; letter-spacing: 3px">SIMPLE. CLEAR. INVESTED.</div>
+<h1 style="margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1.03; font-weight: 800; letter-spacing: -2px">Markets are noise.<br><span style="color: #C9A44C">Your signal: 20 stocks, 5 funds.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #B7C2C3; max-width: 560px">Every week we put about 730 stocks and every eligible fund through one test, so you don't have to. What passes is a list of twenty stocks and five funds. No tips. No hunches.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="contact.html?for=checkup" style="background: #C9A44C; color: #0A1517; font-size: 17px; font-weight: 700; padding: 17px 30px; border-radius: 999px">Book a free portfolio check-up</a>
+<a href="#engines" style="border: 1.5px solid #3A4A4D; color: #FAFAF7; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 999px">See our engines</a>
+</div>
+<div class="aum" style="display: flex; align-items: center; gap: 22px; margin-top: 8px; padding-top: 28px; border-top: 1px solid #1F3033">
+<div style="font-size: clamp(44px, 5vw, 60px); font-weight: 800; letter-spacing: -1.5px; line-height: 1; color: #FAFAF7; white-space: nowrap"><span data-to="400" data-pre="₹" data-suf=" Cr">₹400 Cr</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 600; color: #DCDCD6">Assets under distribution</span><span style="font-size: 14px; color: #94A3A6">As of 10 Dec 2026</span></div>
+</div>
+</div>
+<div id="heroStage" style="flex: 1 1 460px; min-width: 0; min-height: 440px; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 0">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #94A3A6; letter-spacing: 3px; font-weight: 600"><span class="ph" data-phase="0">NOISE</span><span class="ph" data-phase="1">ONE TEST</span><span class="ph" data-phase="2">SIGNAL</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><span id="heroCap" aria-hidden="true"></span><span style="font-size: 12px; color: #7E8B8D; white-space: nowrap">For illustrative purposes only.</span></div>
+</div>
+</section>
+
+<!-- TRUST STRIP -->
+<section aria-label="Credentials" style="border-top: 1px solid #1C2A2D; border-bottom: 1px solid #1C2A2D; background: #0C1A1C">
+<div style="max-width: 1240px; margin: 0 auto; padding: 26px 32px; display: flex; flex-wrap: wrap; gap: 18px 48px; justify-content: space-between; font-size: 15px; color: #B7C2C3; font-weight: 500">
+<span><strong style="color: #C9A44C">₹400 Cr</strong> assets under distribution</span>
+<span>AMFI-registered Mutual Fund Distributor · ARN-271476</span>
+<span>Rules-based · Data-driven · Disciplined</span>
+<span>Through Agreesha Wealth Finserv LLP</span>
+<a href="#fund-houses" style="color: #C9A44C; font-weight: 600">Fund houses we distribute →</a>
+</div>
+</section>
+
+<!-- VALUE STATEMENT -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 120px 32px 40px">
+<p id="valueStatement" style="margin: 0; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.18; font-weight: 700; letter-spacing: -1px; max-width: 1040px">Most investing still runs on tips, hunches and whatever is trending this week. <span style="color: #C9A44C">We built PickMyFund to run on rules instead.</span></p>
+<p style="margin: 28px 0 0; font-size: 17px; color: #94A3A6">— Ruchi Rathi, Co-founder, PickMyFund</p>
+</section>
+
+<!-- DIFFERENT -->
+<section aria-labelledby="diff-h" style="max-width: 1240px; margin: 0 auto; padding: 80px 32px">
+<h2 id="diff-h" style="margin: 0 0 40px; font-size: 40px; font-weight: 800; letter-spacing: -1px">How PickMyFund does things differently</h2>
+<div style="display: flex; flex-direction: column; border: 1px solid #1F3033; border-radius: 24px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; background: #0F1F22; font-size: 13px; letter-spacing: 2px; font-weight: 600">
+<div style="flex: 1 1 300px; padding: 20px 32px; color: #94A3A6">THE USUAL WAY</div>
+<div style="flex: 1 1 300px; padding: 20px 32px; color: #C9A44C">PICKMYFUND</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #1F3033">
+<div style="flex: 1 1 300px; padding: 28px 32px; font-size: 19px; color: #94A3A6; line-height: 1.5">Ideas from tips, forwards and headlines</div>
+<div style="flex: 1 1 300px; padding: 28px 32px; font-size: 19px; line-height: 1.5; background: #0D1C1E"><strong>One test, every Friday.</strong> Every stock in the universe is screened and ranked the same way.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #1F3033">
+<div style="flex: 1 1 300px; padding: 28px 32px; font-size: 19px; color: #94A3A6; line-height: 1.5">Buy on conviction, sell on emotion</div>
+<div style="flex: 1 1 300px; padding: 28px 32px; font-size: 19px; line-height: 1.5; background: #0D1C1E"><strong>Rank-based entry and exit.</strong> A holding stays while it earns its place and leaves when it doesn't.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #1F3033">
+<div style="flex: 1 1 300px; padding: 28px 32px; font-size: 19px; color: #94A3A6; line-height: 1.5">Always long, hoping markets rise</div>
+<div style="flex: 1 1 300px; padding: 28px 32px; font-size: 19px; line-height: 1.5; background: #0D1C1E"><strong>Market-neutral by design.</strong> Our algo strategies are built to hedge, because markets don't only rise.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #1F3033">
+<div style="flex: 1 1 300px; padding: 28px 32px; font-size: 19px; color: #94A3A6; line-height: 1.5">Funds chosen by what is being pushed</div>
+<div style="flex: 1 1 300px; padding: 28px 32px; font-size: 19px; line-height: 1.5; background: #0D1C1E"><strong>Every fund, same discipline.</strong> Five make the cut, reviewed monthly and rebalanced quarterly.</div>
+</div>
+</div>
+</section>
+
+<!-- ENGINES -->
+<section id="engines" aria-labelledby="eng-h" style="background: #0C1A1C; border-top: 1px solid #1C2A2D; border-bottom: 1px solid #1C2A2D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 110px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px">
+<div>
+<div style="font-size: 13px; letter-spacing: 3px; color: #C9A44C; font-weight: 600; margin-bottom: 14px">OUR ENGINES</div>
+<h2 id="eng-h" style="margin: 0; font-size: clamp(36px, 4.5vw, 56px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.05">Four engines.<br><span style="color: #C9A44C">One discipline.</span></h2>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: #B7C2C3">Each engine applies the same idea to a different market: screen everything, rank it, keep only what makes the cut.</p>
+</div>
+<div class="efan" id="efan" data-active="0">
+<div class="efan__text"><div class="etabs" role="group" aria-label="Choose an engine"><button type="button" class="etab" data-eng="0">Top 20</button><button type="button" class="etab" data-eng="1">SPX Top 20</button><button type="button" class="etab" data-eng="2">Algo Desk</button><button type="button" class="etab" data-eng="3">Select 5</button></div><div id="epanel" aria-live="polite"><div class="epane" data-eng="0"><div class="epane__tag">Top 20 <span>India</span></div><h3>730 NSE stocks. One test. Every Friday.</h3><p>Twenty make the cut. Weekly rebalance with rank-based entry and exit, so the book keeps leaders and lets laggards go.</p><a href="contact.html?for=top20">Get performance details →</a></div><div class="epane" data-eng="1"><div class="epane__tag">SPX Top 20 <span>USA</span></div><h3>Same test. Now on the S&amp;P 500.</h3><p>Twenty US leaders, capped at five per sector so no single theme dominates. Always invested, rebalanced every week.</p><a href="contact.html?for=spx">Get performance details →</a></div><div class="epane" data-eng="2"><div class="epane__tag">Algo Desk <span>F&amp;O · Crude</span></div><h3>Markets don't only rise. So our algos stay neutral.</h3><p>Systematic strategies in two sessions: F&amp;O in the morning, MCX Crude in the evening. Strategies are built to hedge by rule, not by feel.</p><a href="contact.html?for=algo">Get performance details →</a></div><div class="epane" data-eng="3"><div class="epane__tag">Select 5 <span>Mutual funds</span></div><h3>Every fund. Same discipline. Five make the cut.</h3><p>A five-fund shortlist where equity sectors, gold, silver and open offshore funds all compete for a place. Reviewed every month, rebalanced every quarter. Every investment goes through a suitability check for your risk profile.</p><a href="contact.html?for=select5">Get performance details →</a></div></div></div>
+<div class="efan__stage"><div class="efan__cards"><button type="button" class="ecard ecard--top20" data-eng="0" aria-controls="epanel" aria-label="Top 20 India"><span class="ecard__no">01</span><svg class="art" viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="70" width="22" height="46" rx="3"/><rect x="38" y="20" width="22" height="96" rx="3"/><rect x="68" y="56" width="22" height="60" rx="3"/><rect x="98" y="36" width="22" height="80" rx="3"/><rect x="128" y="82" width="22" height="34" rx="3"/><path d="M2 122h156"/><circle cx="192" cy="28" r="20"/></g><circle cx="192" cy="28" r="5" fill="var(--dot)"/></svg><span class="ecard__name">Top 20</span><span class="ecard__brand"><svg width="18" height="18" viewBox="0 0 132 132" aria-hidden="true"><path d="M14 22 C14 12 22 6 31 11 L110 55 C119 60 119 72 110 77 L31 121 C22 126 14 120 14 110 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><rect x="27" y="74" width="12" height="18" rx="2" fill="currentColor"/><rect x="45" y="61" width="12" height="31" rx="2" fill="currentColor"/><rect x="63" y="48" width="12" height="44" rx="2" fill="currentColor"/></svg>pickmyfund</span></button><button type="button" class="ecard ecard--spx" data-eng="1" aria-controls="epanel" aria-label="SPX Top 20 USA"><span class="ecard__no">02</span><svg class="art" viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="150" cy="65" r="58"/><ellipse cx="150" cy="65" rx="58" ry="22"/><ellipse cx="150" cy="65" rx="26" ry="58"/><path d="M92 65h116M150 7v116"/><path d="M14 30h44M14 42h28"/><rect x="18" y="74" width="20" height="20" transform="rotate(45 28 84)" stroke="var(--dot)"/></g><circle cx="128" cy="44" r="4.5" fill="var(--dot)"/></svg><span class="ecard__name">SPX Top 20</span><span class="ecard__brand"><svg width="18" height="18" viewBox="0 0 132 132" aria-hidden="true"><path d="M14 22 C14 12 22 6 31 11 L110 55 C119 60 119 72 110 77 L31 121 C22 126 14 120 14 110 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><rect x="27" y="74" width="12" height="18" rx="2" fill="currentColor"/><rect x="45" y="61" width="12" height="31" rx="2" fill="currentColor"/><rect x="63" y="48" width="12" height="44" rx="2" fill="currentColor"/></svg>pickmyfund</span></button><button type="button" class="ecard ecard--algo" data-eng="2" aria-controls="epanel" aria-label="Algo Desk F&amp;O · Crude"><span class="ecard__no">03</span><svg class="art" viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 46c20-6 30 6 48 0s26-14 44 4 26 44 44 50 36-2 68-4" opacity=".55"/><path d="M8 84c20 6 30-6 48 0s26 14 44-4 26-44 44-50 36 2 68 4" opacity=".55"/><path d="M8 65h204" stroke-width="2.6"/><path d="M8 118h204" stroke-dasharray="2 7" opacity=".5"/></g><circle cx="212" cy="65" r="5" fill="var(--dot)"/></svg><span class="ecard__name">Algo Desk</span><span class="ecard__brand"><svg width="18" height="18" viewBox="0 0 132 132" aria-hidden="true"><path d="M14 22 C14 12 22 6 31 11 L110 55 C119 60 119 72 110 77 L31 121 C22 126 14 120 14 110 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><rect x="27" y="74" width="12" height="18" rx="2" fill="currentColor"/><rect x="45" y="61" width="12" height="31" rx="2" fill="currentColor"/><rect x="63" y="48" width="12" height="44" rx="2" fill="currentColor"/></svg>pickmyfund</span></button><button type="button" class="ecard ecard--select5" data-eng="3" aria-controls="epanel" aria-label="Select 5 Mutual funds"><span class="ecard__no">04</span><svg class="art" viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><g opacity=".5"><circle cx="20" cy="22" r="9"/><circle cx="50" cy="22" r="9"/><circle cx="80" cy="22" r="9"/><circle cx="110" cy="22" r="9"/><circle cx="140" cy="22" r="9"/><circle cx="170" cy="22" r="9"/><circle cx="200" cy="22" r="9"/><circle cx="20" cy="52" r="9"/><circle cx="50" cy="52" r="9"/><circle cx="80" cy="52" r="9"/><circle cx="110" cy="52" r="9"/><circle cx="140" cy="52" r="9"/><circle cx="170" cy="52" r="9"/><circle cx="200" cy="52" r="9"/></g><path d="M8 78h204" opacity=".5"/></g><g fill="var(--dot)"><circle cx="40" cy="106" r="11"/><circle cx="75" cy="106" r="11"/><circle cx="110" cy="106" r="11"/><circle cx="145" cy="106" r="11"/><circle cx="180" cy="106" r="11"/></g></svg><span class="ecard__name">Select 5</span><span class="ecard__brand"><svg width="18" height="18" viewBox="0 0 132 132" aria-hidden="true"><path d="M14 22 C14 12 22 6 31 11 L110 55 C119 60 119 72 110 77 L31 121 C22 126 14 120 14 110 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><rect x="27" y="74" width="12" height="18" rx="2" fill="currentColor"/><rect x="45" y="61" width="12" height="31" rx="2" fill="currentColor"/><rect x="63" y="48" width="12" height="44" rx="2" fill="currentColor"/></svg>pickmyfund</span></button></div></div>
+</div>
+<div style="text-align: center; margin: 56px 0 8px"><span class="swipe">Rules-based &nbsp;· &nbsp;Data&#8209;driven &nbsp;· &nbsp;Disciplined</span></div>
+<p style="margin: 28px 0 0; font-size: 14px; color: #94A3A6; line-height: 1.6">Illustrations are not actual holdings or recommendations.</p>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section aria-labelledby="proc-h" style="max-width: 1240px; margin: 0 auto; padding: 110px 32px">
+<h2 id="proc-h" style="margin: 0 0 44px; font-size: 40px; font-weight: 800; letter-spacing: -1px">One rulebook, every week</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px">
+<li class="step" style="flex: 1 1 240px; border-top: 2px solid #1F3033; padding-top: 22px; position: relative"><div style="font-size: 14px; color: #C9A44C; font-weight: 700; letter-spacing: 2px">01</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 700">Screen</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B7C2C3">The whole universe goes through the same test after Friday's close.</p></li>
+<li class="step" style="flex: 1 1 240px; border-top: 2px solid #1F3033; padding-top: 22px; position: relative"><div style="font-size: 14px; color: #C9A44C; font-weight: 700; letter-spacing: 2px">02</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 700">Rank</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B7C2C3">Every name gets a rank. Only the top makes the cut.</p></li>
+<li class="step" style="flex: 1 1 240px; border-top: 2px solid #1F3033; padding-top: 22px; position: relative"><div style="font-size: 14px; color: #C9A44C; font-weight: 700; letter-spacing: 2px">03</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 700">Rebalance</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B7C2C3">Entries and exits follow the rules, with buffers so the book doesn't churn.</p></li>
+<li class="step" style="flex: 1 1 240px; border-top: 2px solid #1F3033; padding-top: 22px; position: relative"><div style="font-size: 14px; color: #C9A44C; font-weight: 700; letter-spacing: 2px">04</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 700">Report</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B7C2C3">You get a clear weekly note on what changed and why.</p></li>
+</ol>
+</section>
+
+<!-- HOW WE HELP -->
+<section id="help" aria-labelledby="help-h" style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 110px">
+<h2 id="help-h" style="margin: 0 0 44px; font-size: 40px; font-weight: 800; letter-spacing: -1px">How PickMyFund can help you</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<article style="flex: 1 1 340px; background: #FAFAF7; color: #0F1B1E; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 2px; font-weight: 700; color: #7A5F22">EXISTING INVESTMENTS</div>
+<h3 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.5px">Portfolio check-up</h3>
+<ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.8; color: #3C4A4D"><li>See overlap, costs and category mix in one view</li><li>Understand what each fund holds and charges</li><li>Free one-on-one call to walk through the facts</li></ul>
+<a href="contact.html?for=checkup" style="align-self: flex-start; background: #0A1517; color: #FAFAF7; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 999px; margin-top: 8px">Check my portfolio</a>
+</article>
+<article style="flex: 1 1 340px; background: #0F1F22; border: 1px solid #1F3033; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 2px; font-weight: 700; color: #C9A44C">NEW MONEY</div>
+<h3 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.5px">Invest through our engines</h3>
+<ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.8; color: #B7C2C3"><li>Mutual funds via Select 5</li><li>Top 20 and SPX Top 20 algo strategies, once approved</li><li>A weekly note on every change</li></ul>
+<a href="#talk" style="align-self: flex-start; border: 1.5px solid #3A4A4D; color: #FAFAF7; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 999px; margin-top: 8px">Talk with us</a>
+</article>
+<article style="flex: 1 1 340px; background: #0F1F22; border: 1px solid #1F3033; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 2px; font-weight: 700; color: #C9A44C">FOR CORPORATES</div>
+<h3 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.5px">Treasury management</h3>
+<ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.8; color: #B7C2C3"><li>Arbitrage mutual funds for idle cash</li><li>Algo setup</li><li>Reporting your finance team can use</li></ul>
+<a href="#talk" style="align-self: flex-start; border: 1.5px solid #3A4A4D; color: #FAFAF7; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 999px; margin-top: 8px">Talk with us</a>
+</article>
+</div>
+</section>
+
+<!-- CAPITAL -->
+<section id="capital" aria-labelledby="cap-h" style="position: relative; overflow: hidden; background: #0C1A1C; border-top: 1px solid #1C2A2D; border-bottom: 1px solid #1C2A2D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 110px 32px">
+<div style="font-size: 13px; letter-spacing: 3px; color: #C9A44C; font-weight: 600; margin-bottom: 14px">CAPITAL STORIES</div>
+<h2 id="cap-h" style="margin: 0 0 44px; font-size: clamp(36px, 4.5vw, 56px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.05">Capital <span style="color: #C9A44C">we've raised.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<article style="flex: 1 1 480px; border: 1px solid #3A3320; background: #111D1B; border-radius: 28px; padding: 44px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; letter-spacing: 3px; color: #C9A44C; font-weight: 600">OPEN SECRET</div>
+<div style="font-size: clamp(64px, 8vw, 112px); font-weight: 800; letter-spacing: -3px; line-height: 1"><span data-to="50" data-pre="₹" data-suf=" Cr">₹50 Cr</span></div>
+<div style="font-size: 20px; font-weight: 600; color: #DCDCD6">Raised as sole fund-raise partner</div>
+<div style="font-size: 16px; color: #94A3A6">Growth round · 2026</div>
+</article>
+<article style="flex: 1 1 480px; border: 1px solid #3A3320; background: #111D1B; border-radius: 28px; padding: 44px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; letter-spacing: 3px; color: #C9A44C; font-weight: 600">ATOMIC CAPITAL</div>
+<div style="font-size: clamp(64px, 8vw, 112px); font-weight: 800; letter-spacing: -3px; line-height: 1"><span data-to="100" data-pre="₹" data-suf=" Cr">₹100 Cr</span></div>
+<div style="font-size: 20px; font-weight: 600; color: #DCDCD6">Raised for the fund · raise closed</div>
+<div style="font-size: 16px; color: #94A3A6">Consumer-focused venture fund</div>
+</article>
+</div>
+<a href="#talk" style="display: inline-block; margin-top: 36px; font-weight: 600; font-size: 17px">Raising capital? Talk to us →</a>
+</div>
+</section>
+
+<!-- TEAM -->
+<section id="team" aria-labelledby="team-h" style="max-width: 1240px; margin: 0 auto; padding: 110px 32px">
+<h2 id="team-h" style="margin: 0 0 16px; font-size: 40px; font-weight: 800; letter-spacing: -1px">The people behind the rules</h2>
+<p style="margin: 0 0 44px; max-width: 720px; font-size: 18px; line-height: 1.6; color: #B7C2C3">Nearly 50 years between us at ABN AMRO, Religare Macquarie, JM Financial, IIFL, Avendus, Anand Rathi and Canara Robeco, looking after more than ₹5,000 crore of client money. Now one rulebook, and it works for you.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<article style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<img src="img/team/nikhil.jpg" alt="Nikhil Vidyarthi" width="800" height="1000" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #13272A; border-radius: 24px; border: 1px solid #1F3033">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Nikhil Vidyarthi</h3>
+<div style="font-size: 16px; color: #C9A44C; font-weight: 600">Co-founder · The architect</div>
+<p style="margin: 0; font-size: 16px; color: #B7C2C3; line-height: 1.6">Nikhil designs the engines. Twenty years in private wealth at ABN AMRO, Religare Macquarie, JM Financial and Avendus, building asset allocation and family-office plans for some of India's wealthiest families. He thinks in systems and keeps pushing past where everyone else stops.</p>
+<a href="https://www.linkedin.com/in/nikhil-vidyarthi-8a6329a/" target="_blank" rel="noopener" style="font-size: 15px; font-weight: 600">LinkedIn →</a>
+</article>
+<article style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<img src="img/team/ruchi.jpg" alt="Ruchi Rathi" width="800" height="1000" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #13272A; border-radius: 24px; border: 1px solid #1F3033">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Ruchi Rathi</h3>
+<div style="font-size: 16px; color: #C9A44C; font-weight: 600">Co-founder · The closer</div>
+<p style="margin: 0; font-size: 16px; color: #B7C2C3; line-height: 1.6">Ruchi turns ideas into outcomes. More than a decade with clients at Anand Rathi, IIFL and Avendus taught her how to bring everyone to the same table and see a plan through to the signed deal. If something at PickMyFund shipped, she got it over the line.</p>
+<a href="https://www.linkedin.com/in/ruchi-rathi-552ba2ba/" target="_blank" rel="noopener" style="font-size: 15px; font-weight: 600">LinkedIn →</a>
+</article>
+<article style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<img src="img/team/shreeta.jpg" alt="Shreeta Rege" width="800" height="1000" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #13272A; border-radius: 24px; border: 1px solid #1F3033">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Shreeta Rege</h3>
+<div style="font-size: 16px; color: #C9A44C; font-weight: 600">Partner · The guardian</div>
+<p style="margin: 0; font-size: 16px; color: #B7C2C3; line-height: 1.6">Shreeta runs compliance, legal and operations. She built mutual fund schemes at Canara Robeco, researched funds at Cafemutual and worked at Avendus, and can make the most seasoned compliance officer rethink a clause. She keeps us grounded and asks "should we?" before anyone asks "can we?"</p>
+<a href="https://www.linkedin.com/in/shreeta-r-47598447/" target="_blank" rel="noopener" style="font-size: 15px; font-weight: 600">LinkedIn →</a>
+</article>
+</div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights" aria-labelledby="ins-h" style="background: #0C1A1C; border-top: 1px solid #1C2A2D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 110px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 44px"><h2 id="ins-h" style="margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -1px">Insights</h2><a href="insights.html" style="font-weight: 600; font-size: 16px">Market insights →</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="articles/one-test.html" data-art style="flex: 1 1 340px; background: #0F1F22; border: 1px solid #1F3033; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; color: #FAFAF7"><span style="font-size: 13px; letter-spacing: 2px; color: #C9A44C; font-weight: 600">METHOD</span><span style="font-size: 22px; font-weight: 700; line-height: 1.35">Why we run one test, every Friday</span><span style="font-size: 15px; color: #94A3A6">3 min read</span></a>
+<a href="articles/market-neutral.html" data-art style="flex: 1 1 340px; background: #0F1F22; border: 1px solid #1F3033; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; color: #FAFAF7"><span style="font-size: 13px; letter-spacing: 2px; color: #C9A44C; font-weight: 600">ALGO DESK</span><span style="font-size: 22px; font-weight: 700; line-height: 1.35">Market-neutral, explained simply</span><span style="font-size: 15px; color: #94A3A6">3 min read</span></a>
+<a href="articles/select-5.html" data-art style="flex: 1 1 340px; background: #0F1F22; border: 1px solid #1F3033; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; color: #FAFAF7"><span style="font-size: 13px; letter-spacing: 2px; color: #C9A44C; font-weight: 600">MUTUAL FUNDS</span><span style="font-size: 22px; font-weight: 700; line-height: 1.35">How Select 5 lets gold, silver and offshore compete</span><span style="font-size: 15px; color: #94A3A6">3 min read</span></a>
+</div>
+</div>
+</section>
+
+<!-- VISIT -->
+<section id="talk" aria-labelledby="visit-h" style="max-width: 1240px; margin: 0 auto; padding: 110px 32px">
+<div style="background: #C9A44C; color: #0A1517; border-radius: 32px; padding: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="visit-h" style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -1px; line-height: 1.1">Come meet us in Pune</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Unit No. 1A, First Floor, Sampada Apartment, Shree Krishna Nagar, Senapati Bapat Road, Pune 411016</p>
+<p style="margin: 0; font-size: 18px; font-weight: 600">+91 77559 47128 · comms@pickmyfund.com</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="contact.html?for=checkup" style="background: #0A1517; color: #FAFAF7; font-size: 17px; font-weight: 700; padding: 17px 30px; border-radius: 999px">Book a free portfolio check-up</a>
+<a href="https://wa.me/917755947128" target="_blank" rel="noopener" style="border: 2px solid #0A1517; color: #0A1517; font-size: 17px; font-weight: 700; padding: 15px 28px; border-radius: 999px">Chat on WhatsApp</a>
+</div>
+</div>
+</section>
+
+<!-- FUND HOUSES -->
+<section id="fund-houses" aria-labelledby="fh-h" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px">
+<h2 id="fh-h" style="margin: 0 0 12px; font-size: 32px; font-weight: 800; letter-spacing: -0.5px">Mutual fund houses we distribute</h2>
+<p style="margin: 0 0 28px; font-size: 16px; color: #B7C2C3; max-width: 760px; line-height: 1.6">We are empanelled with the fund houses below as a mutual fund distributor. Regular plans involve payment of commission to mutual fund distributors.</p>
+<h3 style="margin: 0 0 14px; font-size: 14px; letter-spacing: 2px; color: #94A3A6; font-weight: 600">MUTUAL FUNDS · 39</h3><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; font-size: 15px; color: #DCDCD6"><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">360 ONE</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Abakkus</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Aditya Birla Sun Life</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Axis</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Bajaj Finserv</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Bandhan</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Bank of India</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Baroda BNP Paribas</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Canara Robeco</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">DSP</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Edelweiss</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Franklin Templeton</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Groww</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">HDFC</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Helios</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">HSBC</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">ICICI Prudential</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Invesco</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">JM Financial</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Kotak</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Mahindra Manulife</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Mirae Asset</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Motilal Oswal</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Nippon India</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">NJ</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">PGIM India</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">PPFAS</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Quant</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Quantum</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">SAMCO</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">SBI</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Sundaram</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Tata</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Taurus</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Trust</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Unifi</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Union</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">UTI</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">WhiteOak Capital</li></ul><h3 style="margin: 32px 0 14px; font-size: 14px; letter-spacing: 2px; color: #94A3A6; font-weight: 600">SPECIALISED INVESTMENT FUNDS (SIF) · 6</h3><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; font-size: 15px; color: #DCDCD6"><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Altiva SIF (Edelweiss)</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Invesco SIF</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Kotak SIF</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Platinum SIF (Mirae Asset)</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Quant SIF</li><li style="border: 1px solid #1F3033; border-radius: 12px; padding: 12px 16px; background: #0F1F22">Select SIF</li></ul><p style="margin: 20px 0 0; font-size: 15px; color: #B7C2C3">Our ARN is 271476 (Agreesha Wealth Finserv LLP). You can verify it on <a href="https://www.amfiindia.com/locate-distributor" target="_blank" rel="noopener">AMFI's distributor search</a>.</p>
+<a href="commission.html" style="display: inline-block; margin-top: 20px; font-weight: 600; font-size: 16px">Commission disclosure →</a>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top: 1px solid #1C2A2D; background: #071012">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 48px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 24px; font-weight: 700">pick<span style="color: #C9A44C">my</span>fund<span style="font-weight: 400; font-size: 14px; color: #94A3A6">.com</span></span><span style="font-size: 13px; color: #DCDCD6; font-weight: 500">AMFI-registered Mutual Fund Distributor · ARN-271476</span></div>
+<span style="font-size: 13px; letter-spacing: 3px; color: #C9A44C; font-weight: 600">SIMPLE. CLEAR. INVESTED.</span>
+<form name="newsletter" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px"><input type="hidden" name="form-name" value="newsletter"><p style="position:absolute;left:-9999px"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><label for="nl" style="flex-basis: 100%; font-size: 15px; color: #B7C2C3">Get the weekly note</label><input id="nl" name="email" type="email" required placeholder="you@email.com" style="flex: 1 1 200px; background: #0F1F22; border: 1px solid #2A3B3E; border-radius: 999px; padding: 13px 18px; color: #FAFAF7; font-size: 15px; font-family: inherit"><button type="submit" style="background: #C9A44C; color: #0A1517; border: 0; border-radius: 999px; padding: 13px 22px; font-weight: 700; font-size: 15px; font-family: inherit">Subscribe</button></form>
+</div>
+<nav aria-label="Engines" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px; font-size: 15px"><span style="color: #94A3A6; font-weight: 600; letter-spacing: 1px">ENGINES</span><a href="#engines" style="color: #DCDCD6">Top 20 India</a><a href="#engines" style="color: #DCDCD6">SPX Top 20</a><a href="#engines" style="color: #DCDCD6">Algo Desk</a><a href="#engines" style="color: #DCDCD6">Select 5</a></nav>
+<nav aria-label="Company" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px; font-size: 15px"><span style="color: #94A3A6; font-weight: 600; letter-spacing: 1px">COMPANY</span><a href="#team" style="color: #DCDCD6">Our team</a><a href="#capital" style="color: #DCDCD6">Capital raising</a><a href="#insights" style="color: #DCDCD6">Videos &amp; blogs</a><a href="contact.html" style="color: #DCDCD6">Contact</a></nav>
+<nav aria-label="Legal" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px; font-size: 15px"><span style="color: #94A3A6; font-weight: 600; letter-spacing: 1px">LEGAL</span><a href="terms.html" style="color: #DCDCD6">Terms of use</a><a href="#fund-houses" style="color: #DCDCD6">Fund houses we distribute</a><a href="commission.html" style="color: #DCDCD6">Commission disclosure</a><a href="grievance.html" style="color: #DCDCD6">Grievance redressal</a></nav>
+</div>
+<div style="border-top: 1px solid #1C2A2D; padding-top: 28px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.7; color: #94A3A6">
+<p style="margin: 0">Mutual fund distribution is offered through Agreesha Wealth Finserv LLP, AMFI-registered Mutual Fund Distributor, ARN-271476. Mutual fund investments are subject to market risks, read all scheme related documents carefully. Regular plans involve payment of commission to mutual fund distributors. Mutual fund distribution does not include investment advice.</p>
+<p style="margin: 0">Top 20, SPX Top 20 and the Algo Desk are algo strategies offered via an exchange-registered algo provider and executed through a SEBI-registered stock broker. Capital raising is undertaken by Agreesha Wealth Finserv LLP. These are not mutual fund products and are not covered by the ARN above.</p>
+<p style="margin: 0">Stock trading is offered through Stock Holding Corporation of India Limited (StockHolding), of which Agreesha Wealth Finserv LLP is an Authorised Person (AP). Trades are executed by StockHolding Services Limited, a SEBI-registered stock broker (SEBI Reg. No. INZ000199936).</p>
+<p style="margin: 0">Past performance does not guarantee future returns. Illustrations on this site are for illustrative purposes only and are not recommendations.</p>
+<p style="margin: 0">© 2026 PickMyFund. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+(function () {
+  const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GOLD = '#C9A44C', DOT = '#AEB9BA', GRID = '#6F7E80', CHIPF = '#1C2219', CHIPS = '#A0803E', CHIPT = '#DCDCD6';
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const back = x => { const s = 1.7; x -= 1; return 1 + (s + 1) * x * x * x + s * x * x; };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+  /* ---------- canvas helpers ---------- */
+  function setup(cv, w, h) {
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = w * d; cv.height = h * d;
+    const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return c;
+  }
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+  function chip(c, cx, cy, w, h, k, label, fs) {
+    if (k <= 0.02) return;
+    const ww = lerp(6, w, k), hh = lerp(6, h, k);
+    c.globalAlpha = Math.min(1, k * 1.4);
+    rr(c, cx - ww / 2, cy - hh / 2, ww, hh, 4 + 6 * k); c.fillStyle = CHIPF; c.fill();
+    c.lineWidth = 1.6; c.strokeStyle = CHIPS; c.stroke();
+    if (label && k > .6) { c.globalAlpha = prog(k, .6, 1); c.fillStyle = CHIPT; c.font = `700 ${fs}px Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, cx, cy + 1); }
+    c.globalAlpha = 1;
+  }
+  function dot(c, x, y, r, col, a) { c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); c.globalAlpha = 1; }
+
+  /* ---------- scene: screen → rank → chips (used by hero, Top 20, SPX, Select 5) ---------- */
+  function screenScene(opts) {
+    const R = rng(opts.seed);
+    const N = opts.cols * opts.rows;
+    const grid = [], noise = [], ph = [];
+    for (let i = 0; i < N; i++) {
+      grid.push([opts.gx + (i % opts.cols) * opts.gdx, opts.gy + Math.floor(i / opts.cols) * opts.gdy]);
+      noise.push([opts.nx[0] + R() * (opts.nx[1] - opts.nx[0]), opts.ny[0] + R() * (opts.ny[1] - opts.ny[0])]);
+      ph.push([R() * 6.28, .6 + R() * .8]);
+    }
+    const idx = [...Array(N).keys()].sort(() => R() - .5).slice(0, opts.chips.length);
+    const T = opts.cycle;
+    return function draw(c, t) {
+      const s = t % T;
+      const out = 1 - prog(s, T - .7, T);
+      c.clearRect(0, 0, opts.w, opts.h);
+      const kGrid = eio(prog(s, opts.tGrid, opts.tGrid + .9));
+      for (let i = 0; i < N; i++) {
+        const nx = noise[i][0] + 7 * Math.sin(t * 2.1 * ph[i][1] + ph[i][0]);
+        const ny = noise[i][1] + 7 * Math.cos(t * 1.7 * ph[i][1] + ph[i][0]);
+        let x = lerp(nx, grid[i][0], kGrid), y = lerp(ny, grid[i][1], kGrid);
+        const pick = idx.indexOf(i);
+        let col = kGrid > .5 ? GRID : DOT, a = .85 * out, r = opts.r;
+        if (pick >= 0 && s > opts.tPick) {
+          const t0 = opts.tPick + pick * opts.stagger;
+          const kh = eo(prog(s, t0, t0 + .25));
+          col = GOLD; r = opts.r + 1.6 * kh; a = out;
+          const kf = eio(prog(s, t0 + .25, t0 + .95));
+          if (opts.lines && kf > 0) {
+            c.globalAlpha = .55 * out; c.strokeStyle = GOLD; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y);
+            const [cx, cy] = opts.chips[pick];
+            const ex = lerp(x, cx - opts.cw / 2, kf), ey = lerp(y, cy, kf);
+            c.bezierCurveTo(lerp(x, ex, .5), y, lerp(x, ex, .5), ey, ex, ey); c.stroke(); c.globalAlpha = 1;
+            chip(c, cx, cy, opts.cw, opts.ch, back(prog(s, t0 + .75, t0 + 1.15)) * out, opts.label(pick), opts.fs);
+          } else if (!opts.lines) {
+            const [cx, cy] = opts.chips[pick];
+            x = lerp(x, cx, kf); y = lerp(y, cy, kf);
+            if (kf > .85) { chip(c, cx, cy, opts.cw, opts.ch, back(prog(s, t0 + .8, t0 + 1.15)) * out, opts.label(pick), opts.fs); continue; }
+          }
+        } else if (s > opts.tPick) a *= 1 - .55 * prog(s, opts.tPick, opts.tPick + .4);
+        dot(c, x, y, r, col, a);
+      }
+      if (opts.onPhase) opts.onPhase(s < opts.tGrid ? 0 : s < opts.tPick ? 1 : 2);
+    };
+  }
+
+  /* ---------- scene: algo desk ---------- */
+  function algoScene(w, h) {
+    const R = rng(21), NP = 90, base = h * .5, X0 = 6, X1 = w - 10;
+    const mk = x => x < .43 ? base - 34 * (x / .43) : x < .69 ? base - 34 + 78 * eio((x - .43) / .26) : base + 44 - 8 * ((x - .69) / .31);
+    const M = [], Hd = [], Nt = [];
+    for (let i = 0; i < NP; i++) { const x = i / (NP - 1); const m = mk(x) + (R() - .5) * 7; M.push(m); Hd.push(2 * base - m + (R() - .5) * 3); Nt.push(base - 30 * x + Math.sin(i * .7) * 1.5); }
+    const X = i => X0 + (X1 - X0) * i / (NP - 1);
+    function line(c, ys, f, col, lw, a, glow) {
+      const n = Math.floor(clamp(f) * (NP - 1)) + 1; if (n < 2 || a <= 0) return;
+      c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.lineCap = 'round';
+      if (glow) { c.shadowColor = col; c.shadowBlur = 10; }
+      c.beginPath(); c.moveTo(X(0), ys[0]); for (let i = 1; i < n; i++) c.lineTo(X(i), ys[i]); c.stroke();
+      c.shadowBlur = 0; dot(c, X(n - 1), ys[n - 1], lw + 1.5, col, a); c.globalAlpha = 1;
+    }
+    return function draw(c, t) {
+      const T = 7.5, s = t % T, out = 1 - prog(s, T - .6, T);
+      c.clearRect(0, 0, w, h);
+      c.fillStyle = 'rgba(143,163,166,.28)'; for (let x = X0; x < X1; x += 9) c.fillRect(x, base, 1.5, 1.5);
+      const neutral = s > 2.6;
+      line(c, M, prog(s, .1, 2.3), neutral ? '#6F7E80' : '#FAFAF7', neutral ? 2 : 2.6, out);
+      if (neutral) { const f = prog(s, 2.8, 5.0); line(c, Hd, f, GOLD, 2, .9 * out); line(c, Nt, f, '#FAFAF7', 3.6, out, true); }
+    };
+  }
+
+  /* ---------- registry + loop ---------- */
+  const scenes = [];
+  function register(cv, w, h, draw) {
+    cv.style.width = '100%'; cv.style.height = 'auto'; cv.style.aspectRatio = `${w} / ${h}`; cv.style.display = 'block';
+    const c = setup(cv, w, h); const sc = { cv, c, draw, vis: false, t0: performance.now() };
+    scenes.push(sc);
+    new IntersectionObserver(es => es.forEach(e => { sc.vis = e.isIntersecting; if (e.isIntersecting && !sc.started) { sc.started = true; sc.t0 = performance.now(); } }), { threshold: .2 }).observe(cv);
+    if (RM) draw(c, 99999.4); // static final-ish frame
+  }
+  function loop(now) {
+    if (!RM) for (const s of scenes) if (s.vis) s.draw(s.c, (now - s.t0) / 1000);
+    requestAnimationFrame(loop);
+  }
+
+  /* hero: one field of dots across the whole hero */
+  const heroCv = document.getElementById('heroCanvas'), heroSec = document.getElementById('top'), stage = document.getElementById('heroStage');
+  const labels = [...document.querySelectorAll('[data-phase]')];
+  if (heroCv) {
+    const STAR = '#C9DAFF'; const R = rng(7), small = innerWidth < 760, M = small ? 260 : 460, D = small ? 50 : 140, S = Math.round(M * .64);
+    const P = []; for (let i = 0; i < M + D; i++) P.push({ u: R(), v: R(), a: R() * 6.28, sp: .5 + R() * .9, r: 1.1 + R() * 1.5, j: R() });
+    const cap = document.getElementById('heroCap');
+    const LINES = [[0, '730 stocks. Hundreds of funds. Endless opinions.'], [3.3, 'One test. Every Friday.'], [5.4, 'Top 20: the stocks that make the cut.'], [10, 'Select 5: the funds that make the cut.']];
+    let W = 0, H = 0, c = null, geo = null, t0 = performance.now(), vis = true, lastCap = '';
+    const sample = (txt, cx, cy, size, n) => {
+      const oc = document.createElement('canvas'); oc.width = Math.ceil(size * .72 * txt.length + 40); oc.height = Math.ceil(size * 1.1);
+      const o = oc.getContext('2d'); o.font = `800 ${size}px Inter, system-ui, sans-serif`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(txt, oc.width / 2, oc.height / 2 + size * .04);
+      const d = o.getImageData(0, 0, oc.width, oc.height).data, pts = [], st = Math.max(2, Math.round(size / 70));
+      for (let y = 0; y < oc.height; y += st) for (let x = 0; x < oc.width; x += st) if (d[(y * oc.width + x) * 4 + 3] > 128) pts.push([cx + x - oc.width / 2, cy + y - oc.height / 2]);
+      const Q = rng(11); for (let i = pts.length - 1; i > 0; i--) { const k = Math.floor(Q() * (i + 1)); [pts[i], pts[k]] = [pts[k], pts[i]]; }
+      const out = []; for (let i = 0; i < n; i++) out.push(pts.length ? pts[i % pts.length] : [cx, cy]); return out;
+    };
+    const layout = () => {
+      const r = heroSec.getBoundingClientRect(), q = stage.getBoundingClientRect();
+      W = r.width; H = r.height; c = setup(heroCv, W, H); heroCv.style.width = W + 'px'; heroCv.style.height = H + 'px';
+      const sx = q.left - r.left, sy = q.top - r.top, sw = q.width, sh = q.height, cx = sx + sw * .5, cy = sy + sh * .46;
+      const size = Math.min(sh * .62, sw * .52);
+      geo = { sx, sy, sw, sh, a: sample('20', cx, cy, size, S), b: sample('5', cx, cy, size * 1.08, S) };
+    };
+    layout(); addEventListener('resize', layout); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    new IntersectionObserver(es => es.forEach(e => vis = e.isIntersecting)).observe(heroSec);
+    const T = 16;
+    const draw = now => {
+      const t = (now - t0) / 1000, s = RM ? 8 : t % T;
+      c.clearRect(0, 0, W, H);
+      const scan = prog(s, 3.2, 5.0), form = eio(prog(s, 5.0, 6.8)) * (1 - eio(prog(s, 14.2, 15.6))), morph = eio(prog(s, 9.4, 11.0));
+      const tested = s >= 3.2 && s < 15.2, scanX = geo.sx - 20 + scan * (geo.sw + 40), rel = 1 - prog(s, 14.4, 15.6);
+      const phase = s < 3.2 || s > 14.6 ? 0 : s < 5.0 ? 1 : 2;
+      labels.forEach(l => l.classList.toggle('on', +l.dataset.phase === phase));
+      if (cap) { let li = 0; for (let i = 0; i < LINES.length; i++) if (s >= LINES[i][0]) li = i;
+        const txt = s > 14.8 ? '' : LINES[li][1].slice(0, RM ? 99 : Math.floor((s - LINES[li][0]) * 34));
+        if (txt !== lastCap) { cap.textContent = txt; lastCap = txt; } }
+      if (s > 3.2 && s < 5.0) { const g = c.createLinearGradient(scanX - 60, 0, scanX, 0); g.addColorStop(0, 'rgba(201,164,76,0)'); g.addColorStop(1, 'rgba(201,164,76,.22)');
+        c.fillStyle = g; c.fillRect(scanX - 60, geo.sy, 60, geo.sh); c.globalAlpha = .9; c.fillStyle = GOLD; c.fillRect(scanX, geo.sy, 1.5, geo.sh); c.globalAlpha = 1; }
+      for (let i = 0; i < M + D; i++) {
+        const p = P[i];
+        if (i >= M) { const x = p.u * W + 14 * Math.sin(t * .9 * p.sp + p.a), y = p.v * H + 14 * Math.cos(t * .7 * p.sp + p.a);
+          dot(c, x, y, p.r, STAR, (.1 + .3 * Math.min(1, Math.max(0, (x - (geo.sx - 120)) / 160))) * (1 - .5 * form)); continue; }
+        const nx = geo.sx - 30 + p.u * (geo.sw + 60) + 24 * Math.sin(t * 1.5 * p.sp + p.a), ny = geo.sy + p.v * geo.sh + 24 * Math.cos(t * 1.2 * p.sp + p.a * 1.7);
+        const passed = tested && (scan >= 1 || nx < scanX);
+        if (i < S) {
+          const kk = eio(clamp(form * 1.25 - p.j * .25)), A = geo.a[i], B = geo.b[i];
+          const tx = lerp(A[0], B[0], morph) + 1.2 * Math.sin(t * 2 + p.a), ty = lerp(A[1], B[1], morph) + 1.2 * Math.cos(t * 2 + p.a);
+          const gold = passed ? rel : 0;
+          dot(c, lerp(nx, tx, kk), lerp(ny, ty, kk), lerp(p.r, small ? 1.5 : 1.9, kk), gold > .5 ? GOLD : STAR, lerp(.55, .95, Math.max(kk, gold * .6)));
+        } else dot(c, nx, ny, p.r, STAR, (passed ? lerp(.6, .1, Math.min(1, rel * (scan >= 1 ? 1 : .9))) : .6) * (.55 + .45 * Math.sin(t * 2.4 * p.sp + p.a * 3)));
+      }
+    };
+    const heroLoop = now => { if (vis || RM) draw(now); if (!RM) requestAnimationFrame(heroLoop); };
+    requestAnimationFrame(heroLoop);
+  }
+  /* engines */
+  document.querySelectorAll('canvas[data-kind]').forEach(cv => {
+    const k = cv.dataset.kind, w = 440, h = 120;
+    if (k === 'top20' || k === 'spx') {
+      const chips = []; for (let i = 0; i < 12; i++) chips.push([216 + (i % 4) * 60, 26 + Math.floor(i / 4) * 36]);
+      register(cv, w, h, screenScene({ seed: k === 'top20' ? 3 : 11, w, h, cols: 8, rows: 4, gx: 12, gy: 22, gdx: 18, gdy: 25, nx: [6, 170], ny: [8, 112], r: 2.6,
+        chips, cw: 52, ch: 28, fs: 12, lines: false, label: i => '#' + (i + 1), tGrid: 1.0, tPick: 2.1, stagger: .09, cycle: 7 }));
+    } else if (k === 'select5') {
+      const chips = []; for (let i = 0; i < 5; i++) chips.push([208 + i * 51, 60]);
+      register(cv, w, h, screenScene({ seed: 5, w, h, cols: 7, rows: 5, gx: 14, gy: 16, gdx: 18, gdy: 22, nx: [6, 160], ny: [8, 112], r: 2.6,
+        chips, cw: 44, ch: 48, fs: 16, lines: false, label: i => String(i + 1), tGrid: 1.0, tPick: 2.1, stagger: .16, cycle: 7 }));
+    } else if (k === 'algo') register(cv, w, h, algoScene(w, h));
+  });
+  requestAnimationFrame(loop);
+
+  /* ---------- hero headline ---------- */
+  const h1 = document.querySelector('h1');
+  if (h1 && !RM) {
+    let i = 0;
+    h1.querySelectorAll('*').forEach(() => {});
+    const wrap = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(p => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            const s = document.createElement('span'); s.className = 'w'; s.style.animationDelay = (0.15 + i++ * 0.09) + 's'; s.textContent = p; frag.appendChild(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') wrap(n);
+      });
+    };
+    wrap(h1);
+    const g = h1.querySelector('span[style*="C9A44C"]'); if (g) g.classList.add('uline');
+  }
+
+  /* ---------- scroll reveals ---------- */
+  const revealSel = ['section h2', 'section > div > p', '#engines article', '#help article', '#capital article', '#team article', 'figure', 'ol li', '#diff-h + div > div', '#insights a[data-art]', '#talk > div', '.swipe'];
+  const els = new Set(); revealSel.forEach(s => document.querySelectorAll(s).forEach(e => els.add(e)));
+  els.forEach(e => { if (!e.closest('header')) e.classList.add('rv'); });
+  document.querySelectorAll('#engines article, #help article, #capital article, #team article, ol li, #insights a[data-art], #diff-h + div > div').forEach(e => {
+    const sibs = [...e.parentElement.children].filter(x => x.classList.contains('rv')); e.style.transitionDelay = (sibs.indexOf(e) * 0.1) + 's';
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); onReveal(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(e => RM ? (e.classList.add('in'), onReveal(e)) : io.observe(e));
+
+  /* ---------- count-ups ---------- */
+  function onReveal(el) {
+    el.querySelectorAll && el.querySelectorAll('[data-to]').forEach(n => {
+      const to = +n.dataset.to, pre = n.dataset.pre || '', suf = n.dataset.suf || '';
+      if (RM) { n.textContent = pre + to + suf; return; }
+      const t0 = performance.now(), D = 1600;
+      const step = now => { const k = eo(clamp((now - t0) / D)); n.textContent = pre + Math.round(to * k) + suf; if (k < 1) requestAnimationFrame(step); else n.classList.add('landed'); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  document.querySelectorAll('.aum').forEach(a => setTimeout(() => onReveal(a), RM ? 0 : 1300));
+
+  /* ---------- value statement: words light up with scroll ---------- */
+  const vs = document.getElementById('valueStatement');
+  if (vs && !RM) {
+    const words = [];
+    const wrapW = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) f.appendChild(document.createTextNode(p)); else { const s = document.createElement('span'); s.className = 'vw'; s.textContent = p; words.push(s); f.appendChild(s); } }); n.replaceWith(f); }
+      else if (n.nodeType === 1) wrapW(n);
+    });
+    wrapW(vs);
+    const upd = () => { const r = vs.getBoundingClientRect(), vh = innerHeight; const p = clamp((vh * .85 - r.top) / (r.height + vh * .35)); const lit = Math.floor(p * words.length * 1.15); words.forEach((w, i) => w.classList.toggle('lit', i < lit)); };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+
+  /* ---------- card spotlight + nav ---------- */
+  document.querySelectorAll('#engines article, #help article, #capital article, #insights a[data-art]').forEach(a => {
+    a.classList.add('glow');
+    a.addEventListener('pointermove', e => { const r = a.getBoundingClientRect(); a.style.setProperty('--mx', (e.clientX - r.left) + 'px'); a.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+  document.querySelectorAll('a').forEach(a => { if ((a.getAttribute('style') || '').includes('background: #C9A44C')) a.classList.add('shine'); });
+  const hdr = document.querySelector('header');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 30), { passive: true });
+})();
+
+</script>
+<script>
+(() => { const f = document.getElementById('efan'); if (!f) return;
+  const set = i => { f.dataset.active = i; f.querySelectorAll('[data-eng]').forEach(e => { const on = e.dataset.eng == i; e.classList.toggle('on', on); if (e.matches('.ecard,.etab')) e.setAttribute('aria-pressed', on); }); };
+  f.addEventListener('click', e => { const b = e.target.closest('.ecard,.etab'); if (b) set(b.dataset.eng); });
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine) f.querySelectorAll('.ecard').forEach(c => c.addEventListener('mouseenter', () => set(c.dataset.eng)));
+  const st = f.querySelector('.efan__stage'), cs = f.querySelector('.efan__cards');
+  if (fine && !calm) { st.addEventListener('mousemove', e => { const r = st.getBoundingClientRect(); cs.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg'); cs.style.setProperty('--py', -((e.clientY - r.top) / r.height - .5) * 6 + 'deg'); });
+    st.addEventListener('mouseleave', () => { cs.style.setProperty('--px', '0deg'); cs.style.setProperty('--py', '0deg'); }); }
+  set(0); })();
+</script>
+<script src="js/story.js" defer></script>
+</body>
+</html>
