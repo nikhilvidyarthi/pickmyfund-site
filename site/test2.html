@@ -193,6 +193,7 @@ a{transition:color .2s}
 .trio,.vs,.tiers,.faq,.close{padding:84px 20px}.close__art{max-width:360px;margin:0 auto}}
 @media (max-width:560px){.goal__row{flex-direction:column;align-items:stretch}.goal__type{font-size:16px;min-height:48px}.goal__go{width:100%}}
 @media (prefers-reduced-motion:reduce){.iso--glow .lyr,.vs__cells i,.vs__rank b{animation:none}}
+@media (max-width:760px){#heroStage > div:last-child{flex-direction:column;align-items:flex-start;gap:6px}#heroCap{min-height:46px}}
 </style>
 </head>
 <body style="margin:0">
@@ -583,53 +584,86 @@ a{transition:color .2s}
   const heroCv = document.getElementById('heroCanvas'), heroSec = document.getElementById('top'), stage = document.getElementById('heroStage');
   const labels = [...document.querySelectorAll('[data-phase]')];
   if (heroCv) {
-    const STAR = '#C9DAFF'; const R = rng(7), small = innerWidth < 760, M = small ? 260 : 460, D = small ? 50 : 140, S = Math.round(M * .64);
-    const P = []; for (let i = 0; i < M + D; i++) P.push({ u: R(), v: R(), a: R() * 6.28, sp: .5 + R() * .9, r: 1.1 + R() * 1.5, j: R() });
+    /* 3D noise -> one test -> the latest Top 20 book (names partly hidden) -> Select 5 */
+    const BOOK = ['ATHERENERG','CPPLUS','CUPID','DIACABS','GRWRHITECH','HFCL','KIRLOSENG','LAURUSLABS','MTARTECH','SANSERA','SHILPAMED','SKYGOLD','STLTECH','TDPOWERSYS','TMB','WELCORP'];
+    const mask = t => { const k = t.length <= 4 ? 2 : 3; return [t.slice(0, k), '•'.repeat(Math.min(6, Math.max(2, t.length - k)))]; };
+    const STAR = '#C9DAFF', small = innerWidth < 760, N = small ? 380 : 760, NB = BOOK.length;
+    const R = rng(7), P = [];
+    for (let i = 0; i < N; i++) { const u = R() * 2 - 1, th = R() * 6.283, rr = Math.cbrt(R());
+      P.push({ x: Math.sqrt(1 - u * u) * Math.cos(th) * rr, y: u * rr * .8, z: Math.sqrt(1 - u * u) * Math.sin(th) * rr, a: R() * 6.28, sp: .4 + R(), r: .7 + R() * 1.3, j: R() }); }
     const cap = document.getElementById('heroCap');
-    const LINES = [[0, '730 stocks. Hundreds of funds. Endless opinions.'], [3.3, 'One test. Every Friday.'], [5.4, 'Top 20: the stocks that make the cut.'], [10, 'Select 5: the funds that make the cut.']];
-    let W = 0, H = 0, c = null, geo = null, t0 = performance.now(), vis = true, lastCap = '';
+    const LINES = [[0, '730 stocks. Hundreds of funds. Endless opinions.'], [3.4, 'One test. Every Friday.'], [5.4, 'Top 20: the latest book. Names partly hidden.'], [11.2, 'Select 5: the funds that make the cut.']];
+    let W = 0, H = 0, c = null, geo = null, t0 = performance.now(), vis = true, lastCap = '', mx = 0, my = 0, tmx = 0, tmy = 0;
     const sample = (txt, cx, cy, size, n) => {
-      const oc = document.createElement('canvas'); oc.width = Math.ceil(size * .72 * txt.length + 40); oc.height = Math.ceil(size * 1.1);
-      const o = oc.getContext('2d'); o.font = `800 ${size}px Inter, system-ui, sans-serif`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(txt, oc.width / 2, oc.height / 2 + size * .04);
-      const d = o.getImageData(0, 0, oc.width, oc.height).data, pts = [], st = Math.max(2, Math.round(size / 70));
+      const oc = document.createElement('canvas'); oc.width = Math.ceil(size * .8 + 40); oc.height = Math.ceil(size * 1.1);
+      const o = oc.getContext('2d'); o.font = `800 ${size}px Inter, system-ui, sans-serif`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(txt, oc.width / 2, oc.height / 2);
+      const d = o.getImageData(0, 0, oc.width, oc.height).data, pts = [], st = Math.max(2, Math.round(size / 60));
       for (let y = 0; y < oc.height; y += st) for (let x = 0; x < oc.width; x += st) if (d[(y * oc.width + x) * 4 + 3] > 128) pts.push([cx + x - oc.width / 2, cy + y - oc.height / 2]);
       const Q = rng(11); for (let i = pts.length - 1; i > 0; i--) { const k = Math.floor(Q() * (i + 1)); [pts[i], pts[k]] = [pts[k], pts[i]]; }
-      const out = []; for (let i = 0; i < n; i++) out.push(pts.length ? pts[i % pts.length] : [cx, cy]); return out;
+      return Array.from({ length: n }, (_, i) => pts.length ? pts[i % pts.length] : [cx, cy]);
     };
     const layout = () => {
       const r = heroSec.getBoundingClientRect(), q = stage.getBoundingClientRect();
       W = r.width; H = r.height; c = setup(heroCv, W, H); heroCv.style.width = W + 'px'; heroCv.style.height = H + 'px';
-      const sx = q.left - r.left, sy = q.top - r.top, sw = q.width, sh = q.height, cx = sx + sw * .5, cy = sy + sh * .46;
-      const size = Math.min(sh * .62, sw * .52);
-      geo = { sx, sy, sw, sh, a: sample('20', cx, cy, size, S), b: sample('5', cx, cy, size * 1.08, S) };
+      const sx = q.left - r.left, sy = q.top - r.top, sw = q.width, sh = q.height, cx = sx + sw / 2, cy = sy + sh * .5;
+      const cols = 4, rows = Math.ceil(NB / cols), gw = Math.min(sw * .96, 560), cw = gw / cols - 10, ch = small ? 32 : 42, gh = rows * (ch + 12);
+      const cells = BOOK.map((t, i) => [cx - gw / 2 + (i % cols + .5) * (gw / cols), cy - gh / 2 + (Math.floor(i / cols) + .5) * (ch + 12)]);
+      geo = { sx, sy, sw, sh, cx, cy, rad: Math.min(sw, sh) * .56, cells, cw, ch, five: sample('5', cx, cy, Math.min(sh * .62, sw * .5), N) };
     };
     layout(); addEventListener('resize', layout); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     new IntersectionObserver(es => es.forEach(e => vis = e.isIntersecting)).observe(heroSec);
-    const T = 16;
+    if (matchMedia('(pointer: fine)').matches) heroSec.addEventListener('mousemove', e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; });
+    const rr = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+    const T = 19;
     const draw = now => {
       const t = (now - t0) / 1000, s = RM ? 8 : t % T;
+      mx += (tmx - mx) * .05; my += (tmy - my) * .05;
       c.clearRect(0, 0, W, H);
-      const scan = prog(s, 3.2, 5.0), form = eio(prog(s, 5.0, 6.8)) * (1 - eio(prog(s, 14.2, 15.6))), morph = eio(prog(s, 9.4, 11.0));
-      const tested = s >= 3.2 && s < 15.2, scanX = geo.sx - 20 + scan * (geo.sw + 40), rel = 1 - prog(s, 14.4, 15.6);
-      const phase = s < 3.2 || s > 14.6 ? 0 : s < 5.0 ? 1 : 2;
+      const scan = prog(s, 3.4, 5.2), toNames = eio(prog(s, 5.2, 6.8)) * (1 - eio(prog(s, 10.4, 11.4)));
+      const toFive = eio(prog(s, 11.2, 12.8)) * (1 - eio(prog(s, 16.6, 18.2))), back3 = 1 - Math.max(toNames, toFive) * .75;
+      const tested = s >= 3.4 && s < 17.4, rel = 1 - prog(s, 16.8, 18);
+      const phase = s < 3.4 || s > 17.6 ? 0 : s < 5.2 ? 1 : 2;
       labels.forEach(l => l.classList.toggle('on', +l.dataset.phase === phase));
       if (cap) { let li = 0; for (let i = 0; i < LINES.length; i++) if (s >= LINES[i][0]) li = i;
-        const txt = s > 14.8 ? '' : LINES[li][1].slice(0, RM ? 99 : Math.floor((s - LINES[li][0]) * 34));
-        if (txt !== lastCap) { cap.textContent = txt; lastCap = txt; } }
-      if (s > 3.2 && s < 5.0) { const g = c.createLinearGradient(scanX - 60, 0, scanX, 0); g.addColorStop(0, 'rgba(201,164,76,0)'); g.addColorStop(1, 'rgba(201,164,76,.22)');
-        c.fillStyle = g; c.fillRect(scanX - 60, geo.sy, 60, geo.sh); c.globalAlpha = .9; c.fillStyle = GOLD; c.fillRect(scanX, geo.sy, 1.5, geo.sh); c.globalAlpha = 1; }
-      for (let i = 0; i < M + D; i++) {
-        const p = P[i];
-        if (i >= M) { const x = p.u * W + 14 * Math.sin(t * .9 * p.sp + p.a), y = p.v * H + 14 * Math.cos(t * .7 * p.sp + p.a);
-          dot(c, x, y, p.r, STAR, (.1 + .3 * Math.min(1, Math.max(0, (x - (geo.sx - 120)) / 160))) * (1 - .5 * form)); continue; }
-        const nx = geo.sx - 30 + p.u * (geo.sw + 60) + 24 * Math.sin(t * 1.5 * p.sp + p.a), ny = geo.sy + p.v * geo.sh + 24 * Math.cos(t * 1.2 * p.sp + p.a * 1.7);
-        const passed = tested && (scan >= 1 || nx < scanX);
-        if (i < S) {
-          const kk = eio(clamp(form * 1.25 - p.j * .25)), A = geo.a[i], B = geo.b[i];
-          const tx = lerp(A[0], B[0], morph) + 1.2 * Math.sin(t * 2 + p.a), ty = lerp(A[1], B[1], morph) + 1.2 * Math.cos(t * 2 + p.a);
-          const gold = passed ? rel : 0;
-          dot(c, lerp(nx, tx, kk), lerp(ny, ty, kk), lerp(p.r, small ? 1.5 : 1.9, kk), gold > .5 ? GOLD : STAR, lerp(.55, .95, Math.max(kk, gold * .6)));
-        } else dot(c, nx, ny, p.r, STAR, (passed ? lerp(.6, .1, Math.min(1, rel * (scan >= 1 ? 1 : .9))) : .6) * (.55 + .45 * Math.sin(t * 2.4 * p.sp + p.a * 3)));
+        const txt = s > 17.6 ? '' : LINES[li][1].slice(0, RM ? 99 : Math.floor((s - LINES[li][0]) * 34)); if (txt !== lastCap) { cap.textContent = txt; lastCap = txt; } }
+      const yaw = t * .22 + mx * .8, pitch = .32 + my * .5, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const F = 2.2, Rz = geo.rad, scanX = -1.15 + scan * 2.3;
+      // test plane: a gold ring sweeping through the cloud
+      if (s > 3.4 && s < 5.3) {
+        c.save(); c.globalAlpha = .85 * Math.sin(Math.PI * prog(s, 3.4, 5.3)); c.strokeStyle = GOLD; c.lineWidth = 1.4;
+        c.beginPath(); for (let k = 0; k <= 48; k++) { const an = k / 48 * 6.283, X = scanX, Y = Math.sin(an) * .95, Z = Math.cos(an) * .95;
+          const x1 = X * cyw + Z * syw, z1 = -X * syw + Z * cyw, y2 = Y * cp - z1 * sp, z2 = Y * sp + z1 * cp, f = F / (F + z2);
+          const px = geo.cx + x1 * Rz * f, py = geo.cy + y2 * Rz * f; k ? c.lineTo(px, py) : c.moveTo(px, py); }
+        c.stroke(); c.restore();
+      }
+      const pts = [];
+      for (let i = 0; i < N; i++) {
+        const p = P[i], w = .05 * Math.sin(t * p.sp + p.a);
+        const X = p.x + w, Y = p.y + .05 * Math.cos(t * .8 * p.sp + p.a), Z = p.z;
+        const x1 = X * cyw + Z * syw, z1 = -X * syw + Z * cyw, y2 = Y * cp - z1 * sp, z2 = Y * sp + z1 * cp, f = F / (F + z2);
+        let px = geo.cx + x1 * Rz * f * (.8 + .2 * back3), py = geo.cy + y2 * Rz * f * (.8 + .2 * back3), depth = clamp((1.1 - z2) / 2.2);
+        const passed = tested && (scan >= 1 || X < scanX), pick = i < NB;
+        let a = (.18 + .7 * depth) * (.55 + .45 * Math.sin(t * 2.2 * p.sp + p.a * 3)), col = STAR, r = p.r * (.6 + .9 * f);
+        if (passed && !pick) a *= lerp(1, .35, rel) * back3 + (1 - back3) * .25;
+        if (toFive > .3 && i >= NB + (small ? 200 : 430)) a *= 1 - .6 * toFive;
+        if (pick && passed) { col = GOLD; a = Math.max(a, .9 * rel); r += 1.2 * rel; }
+        if (pick && toNames > 0) { const k = eio(clamp(toNames * 1.3 - p.j * .3)), [gx, gy] = geo.cells[i]; px = lerp(px, gx - geo.cw / 2 + 8, k); py = lerp(py, gy, k); }
+        if (toFive > 0 && i >= NB && i < NB + (small ? 200 : 430)) { const k = eio(clamp(toFive * 1.25 - p.j * .25)), [fx, fy] = geo.five[i]; px = lerp(px, fx, k); py = lerp(py, fy, k); if (k > .5) { col = GOLD; a = lerp(a, .9, k); r = lerp(r, small ? 1.3 : 1.6, k); } }
+        pts.push([z2, px, py, r, col, a]);
+      }
+      pts.sort((u, v) => v[0] - u[0]);
+      for (const q of pts) dot(c, q[1], q[2], q[3], q[4], q[5]);
+      if (toNames > .02) {
+        const fs = small ? 12 : 15; c.font = `600 ${fs}px ui-monospace, SFMono-Regular, Menlo, monospace`; c.textBaseline = 'middle';
+        BOOK.forEach((tk, i) => {
+          const k = back(clamp(toNames * 1.4 - (i % 4) * .06 - Math.floor(i / 4) * .05)); if (k <= 0) return;
+          const [gx, gy] = geo.cells[i], w = geo.cw, h = geo.ch, sc = .85 + .15 * Math.min(1, k);
+          c.save(); c.globalAlpha = Math.min(1, k); c.translate(gx, gy); c.scale(sc, sc);
+          rr(-w / 2, -h / 2, w, h, 9); c.fillStyle = 'rgba(12,24,28,.86)'; c.fill(); c.strokeStyle = 'rgba(201,164,76,.55)'; c.lineWidth = 1; c.stroke();
+          const [vis3, hid] = mask(tk); c.fillStyle = GOLD; c.beginPath(); c.arc(-w / 2 + 12, 0, 3, 0, 6.283); c.fill();
+          c.textAlign = 'left'; c.fillStyle = '#FAFAF7'; c.fillText(vis3, -w / 2 + 22, 1); const vw = c.measureText(vis3).width;
+          c.fillStyle = '#5E6F72'; c.fillText(hid.slice(0, Math.max(1, Math.floor((w - 34 - vw) / (fs * .62)))), -w / 2 + 22 + vw + 2, 1); c.restore();
+        });
       }
     };
     const heroLoop = now => { if (vis || RM) draw(now); if (!RM) requestAnimationFrame(heroLoop); };
