@@ -4,7 +4,8 @@
  "snap_ist": "close",
  "source": "Yahoo Finance via yfinance (may be delayed)",
  "warnings": [
-  "topped up beyond Yahoo: Auto (Yahoo + NSE daily file), Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Consumption (Yahoo + NSE daily file), Defence (NSE daily file), Energy (Yahoo + NSE daily file), FMCG (Yahoo + NSE daily file), Financial Services (Yahoo + NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Infrastructure (Yahoo + NSE daily file), Media (NSE daily file), Metal (Yahoo + NSE daily file), Nifty Midcap 100 (NSE daily file), Nifty Midcap 150 (Yahoo + NSE daily file), Nifty Smallcap 100 (NSE daily file), Nifty Smallcap 250 (Yahoo + NSE daily file), Oil & Gas (NSE daily file), PSE (Yahoo + NSE daily file), PSU Banks (Yahoo + NSE daily file), Pharma (Yahoo + NSE daily file), Private Banks (NSE daily file), Realty (Yahoo + NSE daily file)"
+  "10Y yield: CCIL fetch failed (Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\nwaiting for locator(\"table.dataTable tbody tr\") to be visible\n); kept previous",
+  "topped up beyond Yahoo: Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Defence (NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Media (NSE daily file), Nifty Midcap 100 (NSE daily file), Nifty Smallcap 100 (NSE daily file), Oil & Gas (NSE daily file), Private Banks (NSE daily file)"
  ],
  "indices": [
   {
@@ -466,22 +467,22 @@
   {
    "name": "Gold ($/oz)",
    "unit": "",
-   "close": 3655.8,
-   "d1": -2.11,
-   "w1": -2.35,
-   "m1": -2.3,
-   "ytd": -15.79,
-   "y1": -16.24
+   "close": 3663.1,
+   "d1": -1.91,
+   "w1": -2.15,
+   "m1": -2.11,
+   "ytd": -15.62,
+   "y1": -16.07
   },
   {
    "name": "Silver ($/oz)",
    "unit": "",
-   "close": 42.61,
-   "d1": -1.64,
-   "w1": -1.58,
-   "m1": -5.31,
-   "ytd": -39.24,
-   "y1": -34.03
+   "close": 42.87,
+   "d1": -1.04,
+   "w1": -0.97,
+   "m1": -4.73,
+   "ytd": -38.87,
+   "y1": -33.63
   },
   {
    "name": "USD/INR",
@@ -509,32 +510,32 @@
   {
    "name": "S&P 500",
    "unit": "",
-   "close": 7288.82,
-   "d1": 1.28,
-   "w1": 3.15,
-   "m1": -0.48,
-   "ytd": 6.48,
-   "y1": 7.59
+   "close": 7308.25,
+   "d1": 1.55,
+   "w1": 3.43,
+   "m1": -0.21,
+   "ytd": 6.76,
+   "y1": 7.87
   },
   {
    "name": "Nasdaq 100",
    "unit": "",
-   "close": 27661.93,
-   "d1": 0.93,
-   "w1": 5.13,
-   "m1": 2.01,
-   "ytd": 9.55,
-   "y1": 10.56
+   "close": 27739.26,
+   "d1": 1.21,
+   "w1": 5.42,
+   "m1": 2.3,
+   "ytd": 9.86,
+   "y1": 10.87
   },
   {
    "name": "India VIX",
    "unit": "",
-   "close": 14.16,
-   "d1": -2.88,
-   "w1": -2.48,
-   "m1": -8.76,
-   "ytd": 49.37,
-   "y1": 43.9
+   "close": 13.39,
+   "d1": -5.42,
+   "w1": -9.81,
+   "m1": -13.99,
+   "ytd": 41.27,
+   "y1": 37.92
   }
  ],
  "years": {
@@ -617,7 +618,7 @@
      12.85,
      31.77,
      73.45,
-     -13.42
+     -13.24
     ]
    },
    {
@@ -634,7 +635,7 @@
      23.57,
      28.53,
      21.79,
-     9.47
+     9.76
     ]
    }
   ],
@@ -10132,7 +10133,7 @@
     3738.1,
     3638.8,
     3734.6,
-    3655.8
+    3663.1
    ]
   },
   "S&P 500": {
@@ -11082,7 +11083,7 @@
     6893.46,
     6974.08,
     7196.6,
-    7288.82
+    7308.25
    ]
   }
  }
