@@ -4,7 +4,7 @@
  "snap_ist": "close",
  "source": "Yahoo Finance via yfinance (may be delayed)",
  "warnings": [
-  "topped up beyond Yahoo: Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Defence (NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Media (NSE daily file), Nifty Midcap 100 (NSE daily file), Nifty Smallcap 100 (NSE daily file), Oil & Gas (NSE daily file), Private Banks (NSE daily file)"
+  "topped up beyond Yahoo: Auto (Yahoo + NSE daily file), Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Consumption (Yahoo + NSE daily file), Defence (NSE daily file), Energy (Yahoo + NSE daily file), FMCG (Yahoo + NSE daily file), Financial Services (Yahoo + NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Infrastructure (Yahoo + NSE daily file), Media (NSE daily file), Metal (Yahoo + NSE daily file), Nifty Midcap 100 (NSE daily file), Nifty Midcap 150 (Yahoo + NSE daily file), Nifty Smallcap 100 (NSE daily file), Nifty Smallcap 250 (Yahoo + NSE daily file), Oil & Gas (NSE daily file), PSE (Yahoo + NSE daily file), PSU Banks (Yahoo + NSE daily file), Pharma (Yahoo + NSE daily file), Private Banks (NSE daily file), Realty (Yahoo + NSE daily file)"
  ],
  "indices": [
   {
@@ -466,75 +466,75 @@
   {
    "name": "Gold ($/oz)",
    "unit": "",
-   "close": 3669.3,
-   "d1": -1.75,
-   "w1": -1.99,
-   "m1": -1.94,
-   "ytd": -15.48,
-   "y1": -15.93
+   "close": 3655.8,
+   "d1": -2.11,
+   "w1": -2.35,
+   "m1": -2.3,
+   "ytd": -15.79,
+   "y1": -16.24
   },
   {
    "name": "Silver ($/oz)",
    "unit": "",
-   "close": 42.79,
-   "d1": -1.23,
-   "w1": -1.16,
-   "m1": -4.91,
-   "ytd": -38.99,
-   "y1": -33.75
+   "close": 42.61,
+   "d1": -1.64,
+   "w1": -1.58,
+   "m1": -5.31,
+   "ytd": -39.24,
+   "y1": -34.03
   },
   {
    "name": "USD/INR",
    "unit": "",
-   "close": 92.31,
-   "d1": 0.23,
-   "w1": -0.47,
-   "m1": -1.25,
-   "ytd": 2.83,
-   "y1": 2.1
+   "close": 92.29,
+   "d1": 0.22,
+   "w1": -0.49,
+   "m1": -1.26,
+   "ytd": 2.81,
+   "y1": 2.08
   },
   {
    "name": "India 10Y G-sec yield",
    "unit": "%",
-   "close": 7.221,
+   "close": 7.219,
    "pp": -0.02,
    "m1pp": -0.03,
-   "ytdpp": 0.62,
-   "y1pp": 0.68,
+   "ytdpp": 0.61,
+   "y1pp": 0.67,
    "d1": null,
    "m1": null,
    "y1": null,
-   "note": "06.94 GS 2036 · CCIL NDS-OM 5:01 pm"
+   "note": "06.94 GS 2036 · CCIL NDS-OM 9:44 pm"
   },
   {
    "name": "S&P 500",
    "unit": "",
-   "close": 7196.6,
-   "d1": 3.19,
-   "w1": 2.13,
-   "m1": -1.96,
-   "ytd": 5.13,
-   "y1": 7.07
+   "close": 7288.82,
+   "d1": 1.28,
+   "w1": 3.15,
+   "m1": -0.48,
+   "ytd": 6.48,
+   "y1": 7.59
   },
   {
    "name": "Nasdaq 100",
    "unit": "",
-   "close": 27406.29,
-   "d1": 4.39,
-   "w1": 5.49,
-   "m1": 1.5,
-   "ytd": 8.54,
-   "y1": 11.19
+   "close": 27661.93,
+   "d1": 0.93,
+   "w1": 5.13,
+   "m1": 2.01,
+   "ytd": 9.55,
+   "y1": 10.56
   },
   {
    "name": "India VIX",
    "unit": "",
-   "close": 13.39,
-   "d1": -5.42,
-   "w1": -9.81,
-   "m1": -13.99,
-   "ytd": 41.27,
-   "y1": 37.92
+   "close": 14.16,
+   "d1": -2.88,
+   "w1": -2.48,
+   "m1": -8.76,
+   "ytd": 49.37,
+   "y1": 43.9
   }
  ],
  "years": {
@@ -617,7 +617,7 @@
      12.85,
      31.77,
      73.45,
-     -13.08
+     -13.42
     ]
    },
    {
@@ -634,7 +634,7 @@
      23.57,
      28.53,
      21.79,
-     7.85
+     9.47
     ]
    }
   ],
@@ -731,7 +731,7 @@
  "bond_meta": {
   "security": "06.94 GS 2036",
   "maturity": "2036-05-11",
-  "time": "5:01 pm",
+  "time": "9:44 pm",
   "source": "CCIL NDS-OM"
  },
  "bond_hist": {
@@ -780,7 +780,7 @@
   "2026-12-15": 7.178,
   "2026-12-16": 7.2122,
   "2026-12-17": 7.2385,
-  "2026-12-18": 7.2213
+  "2026-12-18": 7.2191
  },
  "hist": {
   "Nifty 50": {
@@ -10132,7 +10132,7 @@
     3738.1,
     3638.8,
     3734.6,
-    3669.3
+    3655.8
    ]
   },
   "S&P 500": {
@@ -10334,7 +10334,6 @@
     20385,
     20392,
     20399,
-    20405,
     20406,
     20409,
     20410,
@@ -10608,7 +10607,8 @@
     20801,
     20802,
     20803,
-    20804
+    20804,
+    20805
    ],
    "c": [
     4668.97,
@@ -10808,7 +10808,6 @@
     6791.69,
     6840.2,
     6728.8,
-    6737.49,
     6734.11,
     6672.41,
     6617.32,
@@ -11082,7 +11081,8 @@
     6984.58,
     6893.46,
     6974.08,
-    7196.6
+    7196.6,
+    7288.82
    ]
   }
  }
