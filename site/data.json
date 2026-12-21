@@ -4,7 +4,8 @@
  "snap_ist": "close",
  "source": "Yahoo Finance via yfinance (may be delayed)",
  "warnings": [
-  "topped up beyond Yahoo: Auto (Yahoo + NSE daily file), Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Consumption (Yahoo + NSE daily file), Defence (NSE daily file), Energy (Yahoo + NSE daily file), FMCG (Yahoo + NSE daily file), Financial Services (Yahoo + NSE daily file), Healthcare (NSE daily file), IT (Yahoo + NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Infrastructure (Yahoo + NSE daily file), Media (NSE daily file), Metal (Yahoo + NSE daily file), Nifty 50 (Yahoo + NSE daily file), Nifty 500 (Yahoo + NSE daily file), Nifty Bank (Yahoo + NSE daily file), Nifty Midcap 100 (NSE daily file), Nifty Midcap 150 (Yahoo + NSE daily file), Nifty Next 50 (Yahoo + NSE daily file), Nifty Smallcap 100 (NSE daily file), Nifty Smallcap 250 (Yahoo + NSE daily file), Oil & Gas (NSE daily file), PSE (Yahoo + NSE daily file), PSU Banks (Yahoo + NSE daily file), Pharma (Yahoo + NSE daily file), Private Banks (NSE daily file), Realty (Yahoo + NSE daily file)"
+  "10Y yield: CCIL fetch failed (no 10-year GS bond found; tables=7, rows=[1, 1, 1, 1, 1, 1, 1], sample=[[['No data available in table']], [['No data available in table']], [['No data available in table']]]); kept previous",
+  "topped up beyond Yahoo: Auto (Yahoo + NSE daily file), Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Consumption (Yahoo + NSE daily file), Defence (NSE daily file), Energy (Yahoo + NSE daily file), FMCG (Yahoo + NSE daily file), Financial Services (Yahoo + NSE daily file), Healthcare (NSE daily file), IT (Yahoo + NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Infrastructure (Yahoo + NSE daily file), Media (NSE daily file), Metal (Yahoo + NSE daily file), Nifty 50 (Yahoo + NSE daily file), Nifty 500 (Yahoo + NSE daily file), Nifty Bank (Yahoo + NSE daily file), Nifty Midcap 100 (NSE daily file), Nifty Midcap 150 (Yahoo + NSE daily file), Nifty Next 50 (Yahoo + NSE daily file), Nifty Smallcap 100 (NSE daily file), Nifty Smallcap 250 (Yahoo + NSE daily file), Oil & Gas (NSE daily file), PSE (Yahoo + NSE daily file), PSU Banks (Yahoo + NSE daily file), Pharma (NSE daily file), Private Banks (NSE daily file), Realty (Yahoo + NSE daily file)"
  ],
  "indices": [
   {
@@ -466,22 +467,22 @@
   {
    "name": "Gold ($/oz)",
    "unit": "",
-   "close": 3637.8,
-   "d1": -1.09,
-   "w1": -1.4,
-   "m1": 3.48,
-   "ytd": -16.2,
-   "y1": -17.08
+   "close": 3630.7,
+   "d1": -1.28,
+   "w1": -1.6,
+   "m1": 3.28,
+   "ytd": -16.36,
+   "y1": -17.25
   },
   {
    "name": "Silver ($/oz)",
    "unit": "",
-   "close": 42.32,
-   "d1": -1.0,
-   "w1": 1.41,
-   "m1": 3.13,
-   "ytd": -39.66,
-   "y1": -36.69
+   "close": 42.17,
+   "d1": -1.35,
+   "w1": 1.05,
+   "m1": 2.77,
+   "ytd": -39.87,
+   "y1": -36.91
   },
   {
    "name": "USD/INR",
@@ -509,22 +510,22 @@
   {
    "name": "S&P 500",
    "unit": "",
-   "close": 7336.83,
-   "d1": 0.49,
-   "w1": 5.04,
-   "m1": 6.17,
-   "ytd": 7.18,
-   "y1": 7.35
+   "close": 7342.12,
+   "d1": 0.56,
+   "w1": 5.12,
+   "m1": 6.25,
+   "ytd": 7.25,
+   "y1": 7.43
   },
   {
    "name": "Nasdaq 100",
    "unit": "",
-   "close": 27806.8,
-   "d1": -0.07,
-   "w1": 7.15,
-   "m1": 11.1,
-   "ytd": 10.13,
-   "y1": 9.71
+   "close": 27837.98,
+   "d1": 0.04,
+   "w1": 7.27,
+   "m1": 11.22,
+   "ytd": 10.25,
+   "y1": 9.83
   },
   {
    "name": "India VIX",
@@ -617,7 +618,7 @@
      12.85,
      31.77,
      73.45,
-     -13.78
+     -13.95
     ]
    },
    {
@@ -634,7 +635,7 @@
      23.57,
      28.53,
      21.79,
-     10.27
+     10.35
     ]
    }
   ],
@@ -10134,7 +10135,7 @@
     3638.8,
     3734.6,
     3677.9,
-    3637.8
+    3630.7
    ]
   },
   "S&P 500": {
@@ -11084,7 +11085,7 @@
     6974.08,
     7196.6,
     7301.33,
-    7336.83
+    7342.12
    ]
   }
  }
