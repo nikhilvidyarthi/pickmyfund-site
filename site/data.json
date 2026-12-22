@@ -4,6 +4,7 @@
  "snap_ist": "close",
  "source": "Yahoo Finance via yfinance (may be delayed)",
  "warnings": [
+  "assets: India VIX unavailable, kept previous",
   "topped up beyond Yahoo: Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Defence (NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Media (NSE daily file), Nifty Midcap 100 (NSE daily file + TradingView live), Nifty Smallcap 100 (NSE daily file + TradingView live), Oil & Gas (NSE daily file), Private Banks (NSE daily file)"
  ],
  "indices": [
@@ -137,19 +138,19 @@
   },
   {
    "name": "Sensex",
-   "close": 82756.25,
-   "d1": -0.63,
-   "w1": -2.02,
-   "m1": -1.39,
-   "m3": 11.04,
-   "m6": 7.34,
-   "ytd": -2.89,
-   "y1": -3.29,
-   "offHigh": -3.64,
+   "close": 82831.56,
+   "d1": -0.54,
+   "w1": -1.93,
+   "m1": -1.3,
+   "m3": 11.14,
+   "m6": 7.44,
+   "ytd": -2.8,
+   "y1": -3.2,
+   "offHigh": -3.55,
    "a50": true,
    "a200": true,
-   "y3": 5.19,
-   "y5": 7.77
+   "y3": 5.22,
+   "y5": 7.79
   }
  ],
  "sectors": [
@@ -476,22 +477,22 @@
   {
    "name": "Gold ($/oz)",
    "unit": "",
-   "close": 3604.4,
-   "d1": -0.87,
-   "w1": -3.58,
-   "m1": 2.53,
-   "ytd": -16.97,
-   "y1": -19.35
+   "close": 3607.1,
+   "d1": -0.79,
+   "w1": -3.5,
+   "m1": 2.61,
+   "ytd": -16.91,
+   "y1": -19.29
   },
   {
    "name": "Silver ($/oz)",
    "unit": "",
    "close": 41.26,
-   "d1": -1.6,
-   "w1": -3.92,
-   "m1": 0.54,
-   "ytd": -41.18,
-   "y1": -39.25
+   "d1": -1.57,
+   "w1": -3.9,
+   "m1": 0.56,
+   "ytd": -41.16,
+   "y1": -39.23
   },
   {
    "name": "USD/INR",
@@ -506,15 +507,15 @@
   {
    "name": "India 10Y G-sec yield",
    "unit": "%",
-   "close": 7.285,
+   "close": 7.281,
    "pp": 0.01,
-   "m1pp": 0.1,
-   "ytdpp": 0.68,
-   "y1pp": 0.74,
+   "m1pp": 0.09,
+   "ytdpp": 0.67,
+   "y1pp": 0.73,
    "d1": null,
    "m1": null,
    "y1": null,
-   "note": "06.94 GS 2036 · CCIL NDS-OM 4:32 pm"
+   "note": "06.94 GS 2036 · CCIL NDS-OM 5:01 pm"
   },
   {
    "name": "S&P 500",
@@ -627,7 +628,7 @@
      12.85,
      31.77,
      73.45,
-     -14.18
+     -14.11
     ]
    },
    {
@@ -741,7 +742,7 @@
  "bond_meta": {
   "security": "06.94 GS 2036",
   "maturity": "2036-05-11",
-  "time": "4:32 pm",
+  "time": "5:01 pm",
   "source": "CCIL NDS-OM"
  },
  "bond_hist": {
@@ -792,7 +793,7 @@
   "2026-12-17": 7.2385,
   "2026-12-18": 7.2191,
   "2026-12-21": 7.2722,
-  "2026-12-22": 7.2855
+  "2026-12-22": 7.2809
  },
  "hist": {
   "Nifty 50": {
@@ -7324,7 +7325,7 @@
     83586.55,
     83654.4,
     83277.82,
-    82756.25
+    82831.56
    ]
   },
   "Nifty Midcap 100": {
@@ -10144,7 +10145,7 @@
     3734.6,
     3677.9,
     3635.9,
-    3604.4
+    3607.1
    ]
   },
   "S&P 500": {
