@@ -204,6 +204,8 @@ a{transition:color .2s}
 .ecard--select5.on .art g:last-child circle{transform-origin:50% 50%;animation:apop 3s cubic-bezier(.2,1.5,.4,1) infinite}.ecard--select5.on .art g:last-child circle:nth-child(2){animation-delay:.12s}.ecard--select5.on .art g:last-child circle:nth-child(3){animation-delay:.24s}.ecard--select5.on .art g:last-child circle:nth-child(4){animation-delay:.36s}.ecard--select5.on .art g:last-child circle:nth-child(5){animation-delay:.48s}
 @keyframes apop{0%{transform:translateY(-60px) scale(.6);opacity:0}30%,88%{transform:none;opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.art *{animation:none!important}}
+#heroStage{min-height:570px!important}
+@media (max-width:760px){#heroStage{min-height:540px!important}}
 </style>
 </head>
 <body style="margin:0">
@@ -257,7 +259,7 @@ a{transition:color .2s}
 </div>
 <div id="heroStage" style="flex: 1 1 460px; min-width: 0; min-height: 440px; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 0">
 <div style="display: flex; justify-content: space-between; font-size: 13px; color: #94A3A6; letter-spacing: 3px; font-weight: 600"><span class="ph" data-phase="0">NOISE</span><span class="ph" data-phase="1">THE MODEL</span><span class="ph" data-phase="2">SIGNAL</span></div>
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><span id="heroCap" aria-hidden="true"></span><span style="font-size: 12px; color: #7E8B8D; white-space: nowrap">For illustrative purposes only.</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><span id="heroCap" aria-hidden="true"></span><span style="font-size: 12px; color: #7E8B8D; white-space: nowrap">Mock prices, for illustration only.</span></div>
 </div>
 </section>
 
@@ -611,8 +613,16 @@ a{transition:color .2s}
     }
     const WORDS = [['TARIFFS', -.8, -.5, -.3], ['WAR', .75, -.52, .3], ['OIL $123', .82, .06, -.4], ['AI SELL-OFF', -.5, .5, .2], ['BUY NOW?', .05, -.24, -.7], ['TOO HIGH?', .45, .42, -.1], ['HOT TIP', -.95, -.02, .4], ['EXPERT VIEW', .02, -.58, .1]];
     const cap = document.getElementById('heroCap');
-    const LINES = [[0, '730 stocks. Tariffs, wars, tips and opinions.'], [4.4, 'Our ranking model scores every stock.'], [7.4, 'Then it sorts them, strongest to weakest.'], [10, 'Top 20: the latest book. Names partly hidden.'], [15.6, 'Select 5: the same discipline, for mutual funds.']];
-    const T = 22;
+    const LINES = [[0, '730 stocks. Tariffs, wars, tips and opinions.'], [4.4, 'Our ranking model scores every stock.'], [7.4, 'Then it sorts them, strongest to weakest.'], [10, 'Top 20: twenty stocks, one dashboard.'], [16.6, 'Select 5: the same discipline, for mutual funds.']];
+    /* mock prices: seeded walks, nothing here is a real quote */
+    const series = (seed, n, first, drift, vol) => { const Q = rng(seed), v = [first]; for (let i = 1; i < n; i++) v.push(v[i - 1] * (1 + drift / n + (Q() - .5) * vol)); return v; };
+    const DR = [.03, .018, -.012, .024, .035, -.02, .012, .028, -.008, .02, .032, -.016, .01, .022, .026, -.024, .015, .03, -.01, .018];
+    const MOCK = BOOK.map((_, i) => series(101 + i * 37, 26, 180 + ((i * 733) % 2600), DR[i], .013));
+    const FUNDS = [['Equity sector fund', 84.2, .05], ['Gold fund', 41.6, .035], ['Silver fund', 38.9, -.03], ['Offshore equity fund', 57.3, .045], ['Broad equity fund', 126.4, -.012]].map((f, i) => ({ n: f[0], v: series(911 + i * 53, 60, f[1], f[2], .016) }));
+    const inr = (v, d = 2) => '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+    /* a small tick every second or so, different for each row */
+    const tick = (i, s) => { const k = Math.floor(s * 1.1 + i * .37), Q = rng(k * 71 + i * 13 + 5); Q(); return { d: (Q() - .5) * .005, up: Q() > .45, age: s * 1.1 + i * .37 - k }; };
+    const T = 26;
     let W = 0, H = 0, c = null, geo = null, t0 = performance.now(), vis = true, lastCap = '', mx = 0, my = 0, tmx = 0, tmy = 0;
     /* soft glow sprites, drawn once */
     const glow = (r, g, b) => { const o = document.createElement('canvas'); o.width = o.height = 48; const x = o.getContext('2d'), gr = x.createRadialGradient(24, 24, 0, 24, 24, 24);
@@ -626,8 +636,8 @@ a{transition:color .2s}
       const r = heroSec.getBoundingClientRect(), q = stage.getBoundingClientRect();
       W = r.width; H = r.height; c = setup(heroCv, W, H); heroCv.style.width = W + 'px'; heroCv.style.height = H + 'px';
       const sx = q.left - r.left, sy = q.top - r.top, sw = q.width, sh = q.height, cx = sx + sw / 2, cy = sy + sh * .5;
-      const gw = Math.min(sw * .98, 580), ch = small ? 32 : 42, gp = small ? 8 : 12, gh = 5 * (ch + gp), oy = small ? cy - 26 : cy - 8;
-      geo = { cx, cy, rad: Math.min(sw * .5, sh * .62), cw: gw / 4 - 10, ch, cells: BOOK.map((_, i) => [cx - gw / 2 + (i % 4 + .5) * gw / 4, oy - gh / 2 + (Math.floor(i / 4) + .5) * (ch + gp)]) };
+      const pw = Math.min(sw + (small ? 16 : 24), 580), rh = small ? 33 : 35, hh = small ? 34 : 40, ph = hh + rh * 10 + 8, x0 = cx - pw / 2, y0 = cy - ph / 2 - (small ? 20 : 8);
+      geo = { cx, cy, rad: Math.min(sw * .5, sh * .5), pw, ph, rh, hh, x0, y0, cw: pw / 2, cells: BOOK.map((_, i) => [x0 + (i < 10 ? 0 : pw / 2) + 5, y0 + hh + (i % 10 + .5) * rh]) };
     };
     layout(); addEventListener('resize', layout); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     new IntersectionObserver(es => es.forEach(e => vis = e.isIntersecting)).observe(heroSec);
@@ -635,17 +645,17 @@ a{transition:color .2s}
     const box = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
     const spr = (im, x, y, r, a) => { if (a <= .01) return; c.globalAlpha = a > 1 ? 1 : a; const d = r * 6; c.drawImage(im, x - d / 2, y - d / 2, d, d); };
     const draw = now => {
-      const t = (now - t0) / 1000, s = RM ? 13 : t % T, F = 2.7, Rz = geo.rad;
+      const t = (now - t0) / 1000, s = RM ? 14 : t % T, F = 2.7, Rz = geo.rad;
       mx += (tmx - mx) * .05; my += (tmy - my) * .05;
-      const back0 = eio(prog(s, 20, 21.8));
-      const grid = eio(prog(s, 4.2, 5.8)) * (1 - eio(prog(s, 14.8, 16))), scan = prog(s, 5.6, 7.4), sort = prog(s, 7.4, 9.6), lift = prog(s, 9.8, 11.4) * (1 - prog(s, 14.6, 15.6));
-      const fv = eio(prog(s, 15, 16.8)) * (1 - back0), gone = eio(prog(s, 10, 11.4)) * (1 - eio(prog(s, 14.8, 16)));
-      const phase = s < 4.4 || s > 20.6 ? 0 : s < 9.8 ? 1 : 2;
+      const back0 = eio(prog(s, 24.2, 25.9)), pf = prog(s, 18.7, 20) * (1 - prog(s, 23.7, 24.4));
+      const grid = eio(prog(s, 4.2, 5.8)) * (1 - eio(prog(s, 16.4, 17.5))), scan = prog(s, 5.6, 7.4), sort = prog(s, 7.4, 9.6), lift = prog(s, 9.8, 11.4) * (1 - prog(s, 16.2, 17));
+      const fv = eio(prog(s, 16.5, 18.1)) * (1 - back0), gone = eio(prog(s, 10, 11.4)) * (1 - eio(prog(s, 16.4, 17.5)));
+      const phase = s < 4.4 || s > 24.6 ? 0 : s < 9.8 ? 1 : 2;
       labels.forEach(l => l.classList.toggle('on', +l.dataset.phase === phase));
       if (cap) { let li = 0; for (let i = 0; i < LINES.length; i++) if (s >= LINES[i][0]) li = i;
-        const txt = s > 20.8 ? '' : LINES[li][1].slice(0, RM ? 99 : Math.floor((s - LINES[li][0]) * 34)); if (txt !== lastCap) { cap.textContent = txt; lastCap = txt; } }
+        const txt = s > 24.8 ? '' : LINES[li][1].slice(0, RM ? 99 : Math.floor((s - LINES[li][0]) * 34)); if (txt !== lastCap) { cap.textContent = txt; lastCap = txt; } }
       /* camera: drifts in the storm, settles over the model, faces the 5 */
-      const yc = .24 * (s > 18 ? s - T : s), ym = -.5 + .16 * Math.sin((s - 4) * .35), y5 = .42 * Math.sin((s - 16.4) * .8);
+      const yc = .24 * (s > 21 ? s - T : s), ym = -.5 + .16 * Math.sin((s - 4) * .35), y5 = .42 * Math.sin((s - 17.6) * .8);
       const yaw = lerp(lerp(yc, ym, grid), y5, fv) + mx * .7, pitch = lerp(lerp(.24, .56, grid), .06, fv) + my * .4;
       const cw = Math.cos(yaw), sw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       const pj = (X, Y, Z) => { const x1 = X * cw + Z * sw, z1 = -X * sw + Z * cw, y2 = Y * cp - z1 * sp, z2 = Y * sp + z1 * cp, f = F / Math.max(.5, F + z2); return [geo.cx + x1 * Rz * f, geo.cy + y2 * Rz * f, f, z2]; };
@@ -665,9 +675,9 @@ a{transition:color .2s}
         let a = (.2 + .75 * dep) * lerp(.6 + .4 * Math.sin(t * 2.2 * p.sp + p.a * 3), 1, Math.max(gk, fv));
         const flash = s > 5.6 && s < 7.8 ? Math.max(0, 1 - Math.abs(sx3 - p.gx) * 7) : 0, au = top ? prog(s, 8.6, 9.6) * (1 - back0) : 0;
         if (!top) a *= 1 - .86 * gone; else r += .9 * au;
-        if (gk > .6 && up > .06 && s < 16 && gone < .98) (au > .5 ? gold : stems).push(px, py, X, Z);
-        if (top && lift > 0) { const k = eio(clamp(lift * 1.4 - (i % 5) * .08)), g = geo.cells[i]; px = lerp(px, g[0] - geo.cw / 2 + 12, k); py = lerp(py, g[1], k); a = lerp(a, .9, k); r = lerp(r, 1.5, k); }
-        const isAu = au > .5 || (fv > .55 && i < NF); if (fv > 0 && i >= NF) a *= 1 - .75 * fv;
+        if (gk > .6 && up > .06 && s < 16.2 && gone < .98) (au > .5 ? gold : stems).push(px, py, X, Z);
+        if (top && lift > 0) { const k = eio(clamp(lift * 1.4 - (i % 5) * .08)), g = geo.cells[i]; px = lerp(px, g[0] + 9, k); py = lerp(py, g[1], k); a = lerp(a, .9, k); r = lerp(r, 1.4, k); }
+        const isAu = au > .5 || (fv > .55 && i < NF); if (pf > 0) a *= 1 - .93 * Math.min(1, pf * 2);
         spr(isAu ? AU : BLUE, px, py, r * (1 + flash), isAu ? Math.max(a, .75 * (top ? 1 : dep + .25)) : a + flash * .6);
         if (flash > .3) spr(AU, px, py, r * 1.6, flash);
       }
@@ -682,15 +692,44 @@ a{transition:color .2s}
         for (const w of WORDS) { const m = 1 + eio(blow) * 1.3, q = pj(w[1] * m, w[2] * m * .8 + .03 * Math.sin(t + w[3] * 9), w[3] * m), d = clamp((1.2 - q[3]) / 2.2);
           c.font = `700 ${Math.round((small ? 12 : 17) * (.45 + .7 * q[2]))}px Inter, system-ui, sans-serif`; c.globalAlpha = wa * (.12 + .8 * d); c.fillStyle = '#EAF1FF'; c.fillText(w[0], q[0], q[1]); }
         c.restore(); }
-      if (lift > .02) {
-        const fs = small ? 11.5 : 15; c.font = `600 ${fs}px ui-monospace, SFMono-Regular, Menlo, monospace`; c.textBaseline = 'middle'; c.textAlign = 'left';
-        BOOK.forEach((tk, i) => { const k = clamp(lift * 1.9 - .55 - (i % 4) * .05 - Math.floor(i / 4) * .06); if (k <= 0) return;
-          const g = geo.cells[i], w = geo.cw, h = geo.ch, m = mask(tk);
-          c.save(); c.globalAlpha = Math.min(1, k * 1.6); c.translate(g[0], g[1]); c.scale(1, Math.max(.02, back(k)));
-          box(-w / 2, -h / 2, w, h, 9); c.fillStyle = 'rgba(11,22,30,.88)'; c.fill(); c.strokeStyle = 'rgba(214,178,92,.6)'; c.lineWidth = 1; c.stroke();
-          const gl = (s * .5 - (i % 4) * .08 - Math.floor(i / 4) * .06) % 2.4 / .8; if (gl > 0 && gl < 1) { c.save(); box(-w / 2, -h / 2, w, h, 9); c.clip(); const x = -w / 2 + gl * (w + 40) - 20, gr = c.createLinearGradient(x - 20, 0, x + 20, 0); gr.addColorStop(0, 'rgba(230,199,122,0)'); gr.addColorStop(.5, 'rgba(230,199,122,.2)'); gr.addColorStop(1, 'rgba(230,199,122,0)'); c.fillStyle = gr; c.fillRect(x - 20, -h / 2, 40, h); c.restore(); }
-          c.fillStyle = '#E6C77A'; c.beginPath(); c.arc(-w / 2 + 12, 0, 3, 0, 6.283); c.fill(); c.fillStyle = '#FAFAF7'; c.fillText(m[0], -w / 2 + 22, 1); const vw = c.measureText(m[0]).width;
-          c.fillStyle = '#6E8083'; c.fillText(m[1].slice(0, Math.max(1, Math.floor((w - 30 - vw) / (fs * .62)))), -w / 2 + 24 + vw, 1); c.restore(); });
+      const UPC = '#4FC38A', DNC = '#F0736A', ui = 'Inter, system-ui, sans-serif', mono = 'ui-monospace, SFMono-Regular, Menlo, monospace';
+      const txt = (str, x, y, font, col, al) => { c.font = font; c.fillStyle = col; c.textAlign = al || 'left'; c.fillText(str, x, y); };
+      const panel = (k, title, note) => { const e = eo(k), { x0, y0, pw, ph, hh } = geo; c.globalAlpha = Math.min(1, k * 1.6); c.translate(geo.cx, y0 + ph / 2); c.scale(.94 + .06 * e, .94 + .06 * e); c.translate(-geo.cx, -(y0 + ph / 2) + (1 - e) * 18);
+        box(x0, y0, pw, ph, 14); c.fillStyle = 'rgba(8,17,24,.93)'; c.fill(); c.strokeStyle = 'rgba(214,178,92,.45)'; c.lineWidth = 1; c.stroke();
+        c.fillStyle = '#E6C77A'; c.beginPath(); c.arc(x0 + 15, y0 + hh / 2, 3 + .8 * Math.sin(t * 4), 0, 6.283); c.fill();
+        txt(title, x0 + 26, y0 + hh / 2 + 1, `700 ${small ? 12 : 14}px ${ui}`, '#FAFAF7'); txt(note, x0 + pw - 13, y0 + hh / 2 + 1, `600 ${small ? 9.5 : 11}px ${ui}`, '#E6C77A', 'right');
+        c.strokeStyle = 'rgba(120,150,165,.2)'; c.beginPath(); c.moveTo(x0, y0 + hh); c.lineTo(x0 + pw, y0 + hh); c.stroke(); };
+      /* a price graph that draws itself in; the last point follows the ticking price */
+      const graph = (v, last, x, y, w, h, k, col, fill) => { const n = v.length, lo = Math.min(...v, last), hi = Math.max(...v, last), X = i => x + i / (n - 1) * w, Y = q => y + h - (q - lo) / (hi - lo || 1) * h, m = Math.max(1, k * (n - 1));
+        c.beginPath(); let ex = X(0), ey = Y(v[0]); c.moveTo(ex, ey); for (let i = 1; i <= Math.ceil(m); i++) { const f = Math.min(1, m - i + 1), b = i === n - 1 ? last : v[i]; ex = lerp(X(i - 1), X(i), f); ey = Y(lerp(v[i - 1], b, f)); c.lineTo(ex, ey); }
+        c.strokeStyle = col; c.lineWidth = fill ? 1.8 : 1.3; c.lineJoin = 'round'; c.stroke();
+        if (fill) { c.lineTo(ex, y + h); c.lineTo(x, y + h); c.closePath(); const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, col + '55'); g.addColorStop(1, col + '00'); c.fillStyle = g; c.fill(); }
+        c.fillStyle = col; c.beginPath(); c.arc(ex, ey, fill ? 2.6 : 1.7, 0, 6.283); c.fill(); };
+      if (lift > .3) {
+        c.save(); c.textBaseline = 'middle'; const pk = clamp((lift - .3) / .5); panel(pk, 'Top 20 India', small ? 'MOCK PRICES' : 'MOCK PRICES · NAMES PARTLY HIDDEN');
+        const { x0, y0, pw, ph, hh, rh, cw } = geo, base0 = c.globalAlpha; c.strokeStyle = 'rgba(120,150,165,.2)'; c.beginPath(); c.moveTo(x0 + cw, y0 + hh); c.lineTo(x0 + cw, y0 + ph); c.stroke();
+        BOOK.forEach((tk, i) => { const k = s < 16 ? prog(s, 10.7 + (i % 10) * .1 + (i > 9 ? .35 : 0), 11.5 + (i % 10) * .1 + (i > 9 ? .35 : 0)) : 1; if (k <= 0) return;
+          const [gx, gy] = geo.cells[i], v = MOCK[i], z = tick(i, s), last = v[25] * (1 + z.d), ch = (last / v[0] - 1) * 100, col = ch >= 0 ? UPC : DNC, m = mask(tk), rx = gx + cw - (small ? 12 : 17);
+          c.save(); c.globalAlpha = base0 * k; c.translate((1 - eo(k)) * 14, 0);
+          if (i % 10) { c.strokeStyle = 'rgba(120,150,165,.1)'; c.beginPath(); c.moveTo(gx + 2, gy - rh / 2); c.lineTo(rx + 3, gy - rh / 2); c.stroke(); }
+          c.fillStyle = '#E6C77A'; c.beginPath(); c.arc(gx + 9, gy, 2.4, 0, 6.283); c.fill();
+          const nf = `700 ${small ? 11 : 13}px ${mono}`; txt(m[0], gx + 18, gy - (small ? 6 : 7), nf, '#FAFAF7'); const vw = c.measureText(m[0]).width; txt(m[1].slice(0, 4), gx + 19 + vw, gy - (small ? 6 : 7), nf, '#5F7276');
+          txt(inr(last), gx + 18, gy + 8, `500 ${small ? 9.5 : 11.5}px ${ui}`, z.age < .35 ? (z.up ? UPC : DNC) : '#AEBBBD');
+          const gl = gx + (small ? 72 : 104), gr = rx - (small ? 40 : 58); graph(v, last, gl, gy - rh * .28, gr - gl, rh * .56, prog(s, 11.1 + (i % 10) * .1, 12.7 + (i % 10) * .1), col);
+          txt((ch >= 0 ? '+' : '−') + Math.abs(ch).toFixed(small ? 1 : 2) + '%', rx, gy + 1, `600 ${small ? 10 : 12.5}px ${ui}`, col, 'right'); c.restore(); });
+        c.restore();
+      }
+      if (pf > .02) {
+        c.save(); c.textBaseline = 'middle'; panel(clamp(pf * 2), 'Select 5', 'MOCK NAVs'); const { x0, y0, pw, ph, hh } = geo, fh = (ph - hh - 6) / 5, base0 = c.globalAlpha;
+        FUNDS.forEach((f, i) => { const k = s < 23 ? prog(s, 19.1 + i * .16, 19.9 + i * .16) : 1; if (k <= 0) return;
+          const y = y0 + hh + i * fh, my1 = y + fh / 2, z = tick(i + 40, s), v = f.v, last = v[59] * (1 + z.d * .4), ch = (last / v[0] - 1) * 100, col = ch >= 0 ? UPC : DNC, rx = x0 + pw - 15;
+          c.save(); c.globalAlpha = base0 * k; c.translate((1 - eo(k)) * 18, 0);
+          if (i) { c.strokeStyle = 'rgba(120,150,165,.14)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x0 + 14, y); c.lineTo(rx, y); c.stroke(); }
+          c.fillStyle = '#E6C77A'; c.beginPath(); c.arc(x0 + 19, my1 - 9, 4, 0, 6.283); c.fill();
+          txt(f.n, x0 + 31, my1 - 9, `700 ${small ? 11.5 : 14.5}px ${ui}`, '#FAFAF7'); txt('NAV ' + inr(last), x0 + 31, my1 + 11, `500 ${small ? 10.5 : 12.5}px ${ui}`, '#AEBBBD');
+          const gl = x0 + (small ? 158 : 205), gr = rx - (small ? 54 : 74); graph(v, last, gl, y + 12, gr - gl, fh - 24, prog(s, 19.5 + i * .16, 21.6 + i * .16), col, true);
+          txt((ch >= 0 ? '+' : '−') + Math.abs(ch).toFixed(2) + '%', rx, my1 + 1, `700 ${small ? 11.5 : 14}px ${ui}`, col, 'right'); c.restore(); });
+        c.restore();
       }
     };
     const heroLoop = now => { if (vis || RM) draw(now); if (!RM) requestAnimationFrame(heroLoop); };
