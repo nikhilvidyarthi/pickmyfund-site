@@ -1,0 +1,11 @@
+{
+ "page": "redesign.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "mutual fund distribution and rules-based investing",
+ "primary": "Check my portfolio",
+ "rounds": 3,
+ "start": "2026-12-13T03:01:13.540Z",
+ "by": "gate.mjs --start"
+}
