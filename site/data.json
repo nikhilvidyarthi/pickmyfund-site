@@ -4,7 +4,6 @@
  "snap_ist": "close",
  "source": "Yahoo Finance via yfinance (may be delayed)",
  "warnings": [
-  "10Y yield: CCIL fetch failed (no 10-year GS bond found; tables=7, rows=[1, 1, 1, 1, 1, 1, 1], sample=[[['No data available in table']], [['No data available in table']], [['No data available in table']]]); kept previous",
   "topped up beyond Yahoo: Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Defence (NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Media (NSE daily file), Nifty Midcap 100 (NSE daily file + TradingView live), Nifty Smallcap 100 (NSE daily file + TradingView live), Oil & Gas (NSE daily file), Private Banks (NSE daily file)"
  ],
  "indices": [
@@ -138,19 +137,19 @@
   },
   {
    "name": "Sensex",
-   "close": 82179.2,
-   "d1": -0.95,
-   "w1": -1.68,
-   "m1": -0.31,
-   "m3": 11.69,
-   "m6": 6.74,
-   "ytd": -3.57,
-   "y1": -3.78,
-   "offHigh": -4.31,
+   "close": 82141.19,
+   "d1": -0.99,
+   "w1": -1.73,
+   "m1": -0.36,
+   "m3": 11.63,
+   "m6": 6.69,
+   "ytd": -3.61,
+   "y1": -3.83,
+   "offHigh": -4.36,
    "a50": true,
    "a200": true,
-   "y3": 4.94,
-   "y5": 7.54
+   "y3": 4.93,
+   "y5": 7.53
   }
  ],
  "sectors": [
@@ -477,12 +476,12 @@
   {
    "name": "Gold ($/oz)",
    "unit": "",
-   "close": 3666.2,
-   "d1": 1.32,
-   "w1": -1.83,
-   "m1": 2.93,
-   "ytd": -15.55,
-   "y1": -18.58
+   "close": 3664.6,
+   "d1": 1.27,
+   "w1": -1.87,
+   "m1": 2.88,
+   "ytd": -15.58,
+   "y1": -18.62
   },
   {
    "name": "Silver ($/oz)",
@@ -515,7 +514,7 @@
    "d1": null,
    "m1": null,
    "y1": null,
-   "note": "06.94 GS 2036 · CCIL NDS-OM 3:31 pm"
+   "note": "06.94 GS 2036 · CCIL NDS-OM 4:28 pm"
   },
   {
    "name": "S&P 500",
@@ -628,7 +627,7 @@
      12.85,
      31.77,
      73.45,
-     -12.58
+     -12.62
     ]
    },
    {
@@ -742,7 +741,7 @@
  "bond_meta": {
   "security": "06.94 GS 2036",
   "maturity": "2036-05-11",
-  "time": "3:31 pm",
+  "time": "4:28 pm",
   "source": "CCIL NDS-OM"
  },
  "bond_hist": {
@@ -7327,7 +7326,7 @@
     83277.82,
     82831.56,
     82965.33,
-    82179.2
+    82141.19
    ]
   },
   "Nifty Midcap 100": {
@@ -10147,7 +10146,7 @@
     3635.9,
     3607.3,
     3618.6,
-    3666.2
+    3664.6
    ]
   },
   "S&P 500": {
