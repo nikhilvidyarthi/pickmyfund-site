@@ -654,23 +654,17 @@
   ]
  },
  "breadth": {
-  "adv": 175,
-  "dec": 321,
+  "adv": 122,
+  "dec": 374,
   "unch": 0,
-  "p50": 42.94,
-  "p200": 43.58,
-  "nh": 23,
-  "nl": 55,
+  "p50": 41.94,
+  "p200": 41.75,
+  "nh": 18,
+  "nl": 57,
   "total": 496
  },
  "movers": {
   "up": [
-   {
-    "sym": "TATACONSUM",
-    "name": "",
-    "close": 1159.7,
-    "chg": 2.26
-   },
    {
     "sym": "ADANIENT",
     "name": "",
@@ -684,16 +678,22 @@
     "chg": 0.66
    },
    {
-    "sym": "EICHERMOT",
+    "sym": "BAJAJ-AUTO",
     "name": "",
-    "close": 8404.0,
-    "chg": 0.5
+    "close": 10385.0,
+    "chg": 0.34
    },
    {
     "sym": "TRENT",
     "name": "",
     "close": 3211.0,
     "chg": 0.23
+   },
+   {
+    "sym": "HINDALCO",
+    "name": "",
+    "close": 919.55,
+    "chg": 0.2
    }
   ],
   "down": [
