@@ -1,6 +1,7 @@
-// Netlify scheduled function: starts the "Update market data" GitHub Action every 30 minutes
-// on weekdays, 8:30 am to 5:00 pm IST. GitHub's own schedule is best-effort and often runs
-// hours late, which left the Insights page showing an old close; this trigger is on time.
+// Netlify scheduled function: starts the "Update market data" GitHub Action twice a day on
+// weekdays, at 12:30 pm and 7:30 pm IST. The evening run is after NSE publishes its daily index
+// file, so every index has its closing value. GitHub's own schedule often runs hours late, so
+// this is the only timer.
 // Needs one environment variable in Netlify: GITHUB_TOKEN, a fine-grained token for
 // nikhilvidyarthi/pickmyfund-site with "Actions: Read and write" permission.
 export default async () => {
@@ -26,5 +27,5 @@ export default async () => {
   return new Response(String(r.status), { status: 200 });
 };
 
-// Cron is in UTC: 03:00–11:30 UTC = 8:30 am–5:00 pm IST, Monday to Friday.
-export const config = { schedule: "0,30 3-11 * * 1-5" };
+// Cron is in UTC: 07:00 and 14:00 UTC = 12:30 pm and 7:30 pm IST, Monday to Friday.
+export const config = { schedule: "0 7,14 * * 1-5" };

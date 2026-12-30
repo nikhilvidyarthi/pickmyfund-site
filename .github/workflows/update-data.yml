@@ -1,13 +1,7 @@
 name: Update market data
 
 on:
-  schedule:
-    # GitHub cron is in UTC. 03:50–09:50 UTC = 9:20 am–3:20 pm IST, hourly, Mon–Fri
-    - cron: "50 3-9 * * 1-5"
-    # 10:15 UTC = 3:45 pm IST, closing numbers
-    - cron: "15 10 * * 1-5"
-    # 11:45 UTC = 5:15 pm IST, after the government bond market closes at 5 pm
-    - cron: "45 11 * * 1-5"
+  # Started twice a day by netlify/functions/refresh-market-data.mjs, or by hand with "Run workflow".
   workflow_dispatch: {}
 
 permissions:
@@ -37,5 +31,7 @@ jobs:
           git config user.name "pickmyfund-bot"
           git config user.email "actions@users.noreply.github.com"
           git add site/data.json data/nse_index_eod.csv
-          git commit -m "Update market data $(TZ=Asia/Kolkata date '+%d %b %Y %H:%M IST')"
+          # [skip netlify] stops a production deploy (15 credits each). The Insights page reads
+          # site/data.json from GitHub, so new data shows without one.
+          git commit -m "Update market data $(TZ=Asia/Kolkata date '+%d %b %Y %H:%M IST') [skip netlify]"
           git push
