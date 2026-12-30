@@ -5,7 +5,7 @@
  "source": "Yahoo Finance via yfinance (may be delayed)",
  "warnings": [
   "10Y yield: CCIL fetch failed (no 10-year GS bond found; tables=7, rows=[1, 1, 1, 1, 1, 1, 1], sample=[[['No data available in table']], [['No data available in table']], [['No data available in table']]]); kept previous",
-  "topped up beyond Yahoo: Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Defence (NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Media (NSE daily file), Nifty Midcap 100 (NSE daily file + TradingView live), Nifty Smallcap 100 (NSE daily file + TradingView live), Oil & Gas (NSE daily file), Private Banks (NSE daily file)"
+  "topped up beyond Yahoo: Capital Markets (NSE daily file), Commodities (NSE daily file), Consumer Durables (NSE daily file), Defence (NSE daily file), Healthcare (NSE daily file), India Digital (NSE daily file), India Manufacturing (NSE daily file), Media (NSE daily file), Nifty Midcap 100 (NSE daily file), Nifty Smallcap 100 (NSE daily file), Oil & Gas (NSE daily file), Private Banks (NSE daily file)"
  ],
  "indices": [
   {
@@ -42,19 +42,19 @@
   },
   {
    "name": "Nifty Midcap 100",
-   "close": 60511.0,
-   "d1": -0.72,
-   "w1": -1.52,
-   "m1": -3.92,
-   "m3": 1.99,
-   "m6": -2.08,
-   "ytd": 0.04,
-   "y1": 1.0,
-   "offHigh": -6.11,
+   "close": 60416.95,
+   "d1": -0.87,
+   "w1": -1.68,
+   "m1": -4.06,
+   "m3": 1.83,
+   "m6": -2.23,
+   "ytd": -0.11,
+   "y1": 0.84,
+   "offHigh": -6.26,
    "a50": false,
    "a200": false,
-   "y3": 9.43,
-   "y5": 15.05
+   "y3": 9.37,
+   "y5": 15.01
   },
   {
    "name": "Nifty Midcap 150",
@@ -74,19 +74,19 @@
   },
   {
    "name": "Nifty Smallcap 100",
-   "close": 19300.75,
-   "d1": -1.73,
-   "w1": -2.68,
-   "m1": -1.83,
-   "m3": 0.29,
-   "m6": 2.32,
-   "ytd": 8.96,
-   "y1": 10.17,
-   "offHigh": -4.39,
+   "close": 19259.55,
+   "d1": -1.94,
+   "w1": -2.89,
+   "m1": -2.04,
+   "m3": 0.07,
+   "m6": 2.1,
+   "ytd": 8.73,
+   "y1": 9.94,
+   "offHigh": -4.6,
    "a50": false,
    "a200": true,
-   "y3": 8.42,
-   "y5": 11.64
+   "y3": 8.34,
+   "y5": 11.59
   },
   {
    "name": "Nifty Smallcap 250",
@@ -138,19 +138,19 @@
   },
   {
    "name": "Sensex",
-   "close": 81546.42,
-   "d1": -0.77,
-   "w1": -1.71,
-   "m1": -4.09,
-   "m3": 12.51,
-   "m6": 6.63,
-   "ytd": -4.31,
-   "y1": -3.69,
-   "offHigh": -5.05,
+   "close": 81642.69,
+   "d1": -0.66,
+   "w1": -1.59,
+   "m1": -3.97,
+   "m3": 12.64,
+   "m6": 6.75,
+   "ytd": -4.2,
+   "y1": -3.58,
+   "offHigh": -4.94,
    "a50": true,
    "a200": true,
-   "y3": 4.12,
-   "y5": 7.13
+   "y3": 4.16,
+   "y5": 7.15
   }
  ],
  "sectors": [
@@ -268,18 +268,17 @@
   },
   {
    "name": "Private Banks",
-   "close": 31287.65,
-   "d1": -0.51,
-   "w1": 0.21,
-   "m1": 1.15,
-   "m3": 18.32,
-   "m6": 11.54,
-   "ytd": 8.94,
-   "y1": 10.35,
-   "offHigh": -2.99,
+   "close": 31015.15,
+   "d1": -0.87,
+   "w1": -0.88,
+   "m1": -2.36,
+   "m3": 16.18,
+   "m6": 11.05,
+   "ytd": 7.99,
+   "y1": 9.08,
+   "offHigh": -3.83,
    "a50": true,
-   "a200": true,
-   "asof": "29 Dec"
+   "a200": true
   },
   {
    "name": "Financial Services",
@@ -297,18 +296,17 @@
   },
   {
    "name": "Media",
-   "close": 1549.15,
-   "d1": -1.12,
-   "w1": -2.11,
-   "m1": -7.49,
-   "m3": 0.53,
-   "m6": 3.98,
-   "ytd": 7.23,
-   "y1": 8.78,
-   "offHigh": -13.97,
+   "close": 1538.4,
+   "d1": -0.69,
+   "w1": -3.6,
+   "m1": -7.7,
+   "m3": -2.83,
+   "m6": 4.06,
+   "ytd": 6.49,
+   "y1": 8.08,
+   "offHigh": -14.57,
    "a50": false,
-   "a200": true,
-   "asof": "29 Dec"
+   "a200": true
   },
   {
    "name": "Infrastructure",
@@ -354,145 +352,137 @@
   },
   {
    "name": "Defence",
-   "close": 9576.9,
-   "d1": -1.95,
-   "w1": -3.72,
-   "m1": 3.52,
-   "m3": 4.78,
-   "m6": 1.98,
-   "ytd": 23.61,
-   "y1": 23.92,
-   "offHigh": -5.2,
+   "close": 9495.25,
+   "d1": -0.85,
+   "w1": -4.24,
+   "m1": 0.29,
+   "m3": 2.36,
+   "m6": -0.25,
+   "ytd": 22.56,
+   "y1": 24.21,
+   "offHigh": -6.01,
    "a50": true,
-   "a200": true,
-   "asof": "29 Dec"
+   "a200": true
   },
   {
    "name": "Commodities",
-   "close": 8985.55,
-   "d1": -0.49,
-   "w1": -0.5,
-   "m1": -4.66,
-   "m3": -3.67,
-   "m6": -8.5,
-   "ytd": -5.57,
-   "y1": -3.58,
-   "offHigh": -14.99,
+   "close": 8940.95,
+   "d1": -0.5,
+   "w1": -1.09,
+   "m1": -6.19,
+   "m3": -3.96,
+   "m6": -8.7,
+   "ytd": -6.03,
+   "y1": -4.52,
+   "offHigh": -15.41,
    "a50": false,
-   "a200": false,
-   "asof": "29 Dec"
+   "a200": false
   },
   {
    "name": "Healthcare",
-   "close": 19242.0,
-   "d1": 0.38,
-   "w1": 0.48,
-   "m1": 8.32,
-   "m3": 16.18,
-   "m6": 19.42,
-   "ytd": 31.44,
-   "y1": 31.72,
-   "offHigh": -0.53,
+   "close": 19176.8,
+   "d1": -0.34,
+   "w1": -0.17,
+   "m1": 5.81,
+   "m3": 18.83,
+   "m6": 18.82,
+   "ytd": 30.99,
+   "y1": 31.87,
+   "offHigh": -0.87,
    "a50": true,
-   "a200": true,
-   "asof": "29 Dec"
+   "a200": true
   },
   {
    "name": "Oil & Gas",
-   "close": 10929.3,
-   "d1": -0.4,
-   "w1": -0.27,
-   "m1": -4.42,
-   "m3": 3.42,
-   "m6": -0.75,
-   "ytd": -10.64,
-   "y1": -8.55,
-   "offHigh": -12.18,
+   "close": 10957.9,
+   "d1": 0.26,
+   "w1": -0.33,
+   "m1": -4.63,
+   "m3": 3.23,
+   "m6": -0.66,
+   "ytd": -10.41,
+   "y1": -8.03,
+   "offHigh": -11.95,
    "a50": false,
-   "a200": false,
-   "asof": "29 Dec"
+   "a200": false
   },
   {
    "name": "Consumer Durables",
-   "close": 37297.85,
-   "d1": -0.2,
-   "w1": -1.38,
-   "m1": -2.48,
-   "m3": 0.45,
-   "m6": 3.53,
-   "ytd": 1.47,
-   "y1": 2.22,
-   "offHigh": -8.95,
+   "close": 36622.95,
+   "d1": -1.81,
+   "w1": -2.92,
+   "m1": -4.09,
+   "m3": -0.01,
+   "m6": 0.49,
+   "ytd": -0.36,
+   "y1": 1.19,
+   "offHigh": -10.6,
    "a50": false,
-   "a200": false,
-   "asof": "29 Dec"
+   "a200": false
   },
   {
    "name": "Capital Markets",
-   "close": 6096.15,
-   "d1": 0.86,
-   "w1": -0.39,
-   "m1": 1.67,
-   "m3": 19.79,
-   "m6": 11.78,
-   "ytd": 30.92,
-   "y1": 31.53,
-   "offHigh": -2.8,
+   "close": 5966.2,
+   "d1": -2.13,
+   "w1": -3.05,
+   "m1": -1.61,
+   "m3": 17.22,
+   "m6": 9.52,
+   "ytd": 28.13,
+   "y1": 29.82,
+   "offHigh": -4.87,
    "a50": true,
-   "a200": true,
-   "asof": "29 Dec"
+   "a200": true
   },
   {
    "name": "India Digital",
-   "close": 8723.45,
-   "d1": -0.2,
-   "w1": -1.93,
-   "m1": -0.86,
-   "m3": 8.4,
-   "m6": 12.95,
-   "ytd": -7.42,
-   "y1": -8.55,
-   "offHigh": -8.46,
+   "close": 8738.5,
+   "d1": 0.17,
+   "w1": -1.51,
+   "m1": -2.85,
+   "m3": 8.87,
+   "m6": 14.12,
+   "ytd": -7.26,
+   "y1": -7.68,
+   "offHigh": -8.29,
    "a50": false,
-   "a200": true,
-   "asof": "29 Dec"
+   "a200": true
   },
   {
    "name": "India Manufacturing",
-   "close": 15992.5,
-   "d1": -0.28,
-   "w1": -0.65,
-   "m1": -0.05,
-   "m3": 3.11,
-   "m6": 1.08,
-   "ytd": 3.76,
-   "y1": 5.38,
-   "offHigh": -4.25,
-   "a50": true,
-   "a200": true,
-   "asof": "29 Dec"
+   "close": 15780.0,
+   "d1": -1.33,
+   "w1": -2.38,
+   "m1": -3.07,
+   "m3": 2.11,
+   "m6": -0.6,
+   "ytd": 2.38,
+   "y1": 3.68,
+   "offHigh": -5.52,
+   "a50": false,
+   "a200": true
   }
  ],
  "assets": [
   {
    "name": "Gold ($/oz)",
    "unit": "",
-   "close": 3560.5,
-   "d1": -0.1,
-   "w1": -1.61,
-   "m1": -2.87,
-   "ytd": -17.98,
-   "y1": -18.83
+   "close": 3547.0,
+   "d1": -0.48,
+   "w1": -1.98,
+   "m1": -3.24,
+   "ytd": -18.29,
+   "y1": -19.13
   },
   {
    "name": "Silver ($/oz)",
    "unit": "",
-   "close": 41.25,
-   "d1": 0.28,
-   "w1": -0.51,
-   "m1": -3.89,
-   "ytd": -41.18,
-   "y1": -46.69
+   "close": 41.19,
+   "d1": 0.14,
+   "w1": -0.65,
+   "m1": -4.03,
+   "ytd": -41.27,
+   "y1": -46.77
   },
   {
    "name": "USD/INR",
@@ -628,7 +618,7 @@
      12.85,
      31.77,
      73.45,
-     -14.41
+     -14.74
     ]
    },
    {
@@ -4520,7 +4510,7 @@
     19742.8,
     19667.7,
     19640.45,
-    19300.75
+    19259.55
    ]
   },
   "Nifty Bank": {
@@ -7316,7 +7306,7 @@
     82179.2,
     82519.08,
     82181.98,
-    81546.42
+    81642.69
    ]
   },
   "Nifty Midcap 100": {
@@ -8248,7 +8238,7 @@
     60868.7,
     61081.35,
     60947.5,
-    60511.0
+    60416.95
    ]
   },
   "Nifty Smallcap 250": {
@@ -10130,7 +10120,7 @@
     3646.7,
     3603.1,
     3564.2,
-    3560.5
+    3547.0
    ]
   },
   "S&P 500": {
