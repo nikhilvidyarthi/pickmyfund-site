@@ -1,7 +1,7 @@
 """Refresh site/data.json for the PickMyFund Insights page.
 
-Runs from GitHub Actions (see .github/workflows/update-data.yml), started every 30 minutes on weekdays by a
-Netlify scheduled function (netlify/functions/refresh-market-data.mjs); GitHub's own cron is a slower backup.
+Runs from GitHub Actions (see .github/workflows/update-data.yml), started twice a day on weekdays by a
+Netlify scheduled function (netlify/functions/refresh-market-data.mjs).
 Sources: Yahoo Finance via yfinance; NSE's daily index file (data/nse_index_eod.csv) for indices Yahoo lacks;
 TradingView's public scanner for live quotes of the main indices during the session.
 Anything that can't be fetched keeps its previous value from site/data.json, so a
